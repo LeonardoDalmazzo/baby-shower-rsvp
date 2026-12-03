@@ -1,12 +1,29 @@
 .invitation-page {
   --event-width: 65rem;
   --event-radius: 1.25rem;
-  --event-line: rgb(255 209 102 / 23%);
-  --event-muted: #d4d8e5;
-  --event-surface: #111e35;
-  --event-error: #ffd0bd;
   --event-padding: clamp(var(--space-4), 4vw, 2rem);
-  background: radial-gradient(ellipse at center 20%, var(--midnight) 22%, var(--ink) 76%);
+  --event-ink: #3e2c48;
+  --event-muted: #594b63;
+  --event-accent: #59406e;
+  --event-line: #dccbdc;
+  --event-control-line: #927ca1;
+  --event-surface: #fffaf4;
+  --event-peach: #ffe8d8;
+  --event-butter: #fff3d3;
+  --event-blue: #e8f2ff;
+  --event-mint: #e8f4ed;
+  --event-lilac: #f3ebfb;
+  --event-action: #e6d4f4;
+  --event-action-hover: #dcc3ef;
+  --event-error: #95384d;
+  --event-shadow: 0 .75rem 2rem rgb(85 50 93 / 10%);
+  color-scheme: light;
+  background: linear-gradient(160deg, var(--event-peach), var(--event-surface) 50%, var(--event-lilac));
+  color: var(--event-ink);
+}
+
+.invitation-page :focus-visible {
+  outline-color: var(--event-accent);
 }
 
 .invitation-hero {
@@ -70,8 +87,23 @@
 }
 
 .invitation-page .invite-button {
+  border-color: var(--event-control-line);
+  background: linear-gradient(var(--event-lilac), var(--event-action));
+  box-shadow: 0 4px 0 var(--event-control-line), 0 8px 15px rgb(85 50 93 / 14%);
+  color: var(--event-ink);
   font: 400 1.1rem/1.1 var(--font-display);
   cursor: pointer;
+}
+
+@media (hover: hover) {
+  .invitation-page .invite-button:hover {
+    background: var(--event-action-hover);
+  }
+}
+
+.invitation-page .invite-button:active {
+  background: var(--event-action-hover);
+  box-shadow: 0 1px 0 var(--event-control-line), 0 4px 10px rgb(85 50 93 / 14%);
 }
 
 .invitation-content {
@@ -88,13 +120,13 @@
   border: 1px solid var(--event-line);
   border-radius: var(--event-radius);
   background: var(--event-surface);
-  box-shadow: 0 .75rem 2rem rgb(4 11 28 / 28%);
+  box-shadow: var(--event-shadow);
 }
 
 .event-card h2,
 .event-link,
 .field-label {
-  color: var(--gold-light);
+  color: var(--event-accent);
 }
 
 .event-card h2 {
@@ -128,7 +160,19 @@
   padding: var(--space-2) var(--space-1);
   border: 1px solid var(--event-line);
   border-radius: .75rem;
-  background: var(--midnight);
+  background: var(--event-peach);
+}
+
+.countdown-grid div:nth-child(2) {
+  background: var(--event-butter);
+}
+
+.countdown-grid div:nth-child(3) {
+  background: var(--event-lilac);
+}
+
+.countdown-grid div:nth-child(4) {
+  background: var(--event-blue);
 }
 
 .countdown-grid dt {
@@ -138,7 +182,7 @@
 
 .countdown-grid dd {
   margin: 0;
-  color: var(--gold);
+  color: var(--event-ink);
   font: 400 clamp(1.25rem, 5.5vw, 2.75rem)/1.15 var(--font-display);
   font-variant-numeric: tabular-nums;
 }
@@ -160,11 +204,19 @@
   color: var(--event-muted);
 }
 
+.detail-card:first-child {
+  background: var(--event-blue);
+}
+
+.detail-card:last-child {
+  background: var(--event-mint);
+}
+
 .detail-icon {
   width: 1.25rem;
   height: 1.25rem;
   margin-bottom: var(--space-1);
-  color: var(--gold);
+  color: var(--event-accent);
 }
 
 .detail-icon--venue {
@@ -176,7 +228,7 @@
 }
 
 .detail-name {
-  color: var(--cream);
+  color: var(--event-ink);
   font-weight: 700;
 }
 
@@ -193,6 +245,7 @@
   display: grid;
   gap: var(--space-6);
   scroll-margin-top: var(--space-4);
+  background: var(--event-lilac);
 }
 
 .rsvp-copy {
@@ -206,7 +259,7 @@
 }
 
 .rsvp-copy .rsvp-deadline {
-  color: var(--gold-light);
+  color: var(--event-accent);
   font-weight: 700;
 }
 
@@ -227,10 +280,10 @@
   width: 100%;
   min-height: 3rem;
   padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--cream-line);
+  border: 1px solid var(--event-control-line);
   border-radius: .65rem;
-  background: var(--midnight);
-  color: var(--cream);
+  background: var(--event-surface);
+  color: var(--event-ink);
   font: inherit;
 }
 
@@ -249,7 +302,7 @@
   width: 1.15rem;
   height: 1.15rem;
   margin: 0;
-  accent-color: var(--gold);
+  accent-color: var(--event-accent);
 }
 
 .rsvp-form button {
@@ -263,7 +316,7 @@
 
 .rsvp-status:not(:empty) {
   margin-top: var(--space-3);
-  color: var(--gold-light);
+  color: var(--event-accent);
 }
 
 .rsvp-status[data-error] {
