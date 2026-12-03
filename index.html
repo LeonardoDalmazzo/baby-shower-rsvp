@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Acompanhe a abertura animada do convite para o chá de bebê do Arthur.">
+  <meta name="theme-color" content="#08152E">
+  <title>Chá de bebê do Arthur</title>
+  <link rel="preload" href="assets/fonts/lilita-one.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body class="opening">
+  <div class="iris-backdrop" aria-hidden="true"></div>
+  <main class="stage" data-stage aria-label="Abertura do convite">
+    <div class="stage-art" aria-hidden="true">
+      <div class="rings"></div>
+      <div class="iris-core"></div>
+      <div class="film-grain"></div>
+    </div>
+    <canvas class="celebration" data-celebration aria-hidden="true" hidden></canvas>
+
+    <div class="iris-content">
+      <section class="scene scene--welcome" data-scene="welcome" data-active>
+        <h1 class="display-text welcome-title">Bem-vindo,</h1>
+        <p class="welcome-message">deslize para baixo!</p>
+        <span class="scroll-cue" aria-hidden="true">
+          <span class="icon icon--down"></span>
+        </span>
+      </section>
+
+      <section class="scene scene--credits" data-scene="credits" aria-hidden="true">
+        <h2 class="credits-intro">Uma produção de</h2>
+        <p class="display-text credits-names">Déborah Mesquita<br>&amp; Culas Garcia</p>
+      </section>
+
+      <section class="scene portrait" data-scene="debora" aria-hidden="true">
+        <h2 class="sr-only">Déborah M.</h2>
+        <svg class="portrait-title" viewBox="0 0 240 64" aria-hidden="true" focusable="false">
+          <path id="debora-arc" d="M 12 53 Q 120 4 228 53" fill="none"/>
+          <text class="curved-type"><textPath href="#debora-arc" startOffset="50%">Déborah M.</textPath></text>
+        </svg>
+        <div class="portrait-frame">
+          <img class="portrait-photo" src="assets/images/debora.webp" width="480" height="480"
+               alt="Retrato ilustrativo de uma mulher." decoding="async">
+        </div>
+      </section>
+
+      <section class="scene portrait" data-scene="culas" aria-hidden="true">
+        <h2 class="sr-only">Culas G.</h2>
+        <svg class="portrait-title" viewBox="0 0 240 64" aria-hidden="true" focusable="false">
+          <path id="culas-arc" d="M 12 53 Q 120 4 228 53" fill="none"/>
+          <text class="curved-type"><textPath href="#culas-arc" startOffset="50%">Culas G.</textPath></text>
+        </svg>
+        <div class="portrait-frame">
+          <img class="portrait-photo" src="assets/images/culas.webp" width="480" height="480"
+               alt="Retrato ilustrativo de um homem." decoding="async">
+        </div>
+      </section>
+    </div>
+
+    <section class="scene scene--announcement" data-scene="announcement" aria-hidden="true">
+      <h2 class="sr-only">Apresentando um novo Mesquita</h2>
+      <svg class="announcement-title" viewBox="0 0 720 270" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="announcement-gold" x2="0" y2="1">
+            <stop offset="0" stop-color="var(--cream)"/>
+            <stop offset=".45" stop-color="var(--gold-light)"/>
+            <stop offset="1" stop-color="var(--gold)"/>
+          </linearGradient>
+          <path id="announcement-intro" d="M 46 120 Q 360 12 674 120"/>
+          <path id="announcement-name" d="M 12 268 Q 360 174 708 268"/>
+        </defs>
+        <text class="curved-type announcement-intro">
+          <textPath href="#announcement-intro" startOffset="50%">Apresentando um novo</textPath>
+        </text>
+        <text class="curved-type announcement-name" fill="url(#announcement-gold)">
+          <textPath href="#announcement-name" startOffset="50%">Mesquita</textPath>
+        </text>
+      </svg>
+    </section>
+
+    <div class="stage-header">
+      <p class="event-name">
+        <span class="event-name-badge" aria-hidden="true">
+          <img src="assets/images/emblema-corinthiano.svg" width="36" height="36" alt="">
+        </span>
+        <span class="event-name-label">Chá de bebê <strong>do Arthur</strong></span>
+      </p>
+      <a class="skip-link" href="convite.html" data-invitation>
+        Pular abertura <span class="icon icon--right" aria-hidden="true"></span>
+      </a>
+    </div>
+
+    <nav class="timeline" data-timeline aria-label="Cenas da abertura" hidden>
+      <ol>
+        <li><button type="button" data-jump="welcome" title="Boas-vindas"><span class="sr-only">Boas-vindas</span></button></li>
+        <li><button type="button" data-jump="announcement" title="Apresentação"><span class="sr-only">Apresentação</span></button></li>
+        <li><button type="button" data-jump="credits" title="Créditos"><span class="sr-only">Créditos</span></button></li>
+        <li><button type="button" data-jump="debora" title="Déborah M."><span class="sr-only">Déborah M.</span></button></li>
+        <li><button type="button" data-jump="culas" title="Culas G."><span class="sr-only">Culas G.</span></button></li>
+        <li><button type="button" data-jump="invite" title="Ver mais"><span class="sr-only">Ver mais</span></button></li>
+      </ol>
+    </nav>
+
+    <div class="scene scene--invite" data-scene="invite" aria-hidden="true">
+      <a class="invite-button" href="convite.html" tabindex="-1" data-invitation>
+        Ver mais <span class="icon icon--right" aria-hidden="true"></span>
+      </a>
+    </div>
+  </main>
+</body>
+</html>
