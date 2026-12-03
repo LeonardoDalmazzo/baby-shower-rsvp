@@ -1,6 +1,6 @@
 # Chá de bebê do Arthur
 
-A abertura cinematográfica usa a rolagem para controlar seis cenas sobre anéis laranja e um círculo azul meia-noite. O botão **Ver mais** leva ao convite, que reúne a contagem regressiva, o endereço, a programação e a confirmação de presença por e-mail.
+A abertura cinematográfica usa a rolagem para controlar sete cenas sobre anéis laranja e um círculo azul meia-noite. O botão **Ver mais** leva ao convite, que reúne a contagem regressiva, o endereço, a programação e a confirmação de presença por e-mail.
 
 ## Executar no VS Code
 
@@ -26,20 +26,21 @@ O Live Server permite conferir a abertura, o convite, a contagem e o layout do f
 
 | Cena | Intervalo | Escala |
 | --- | --- | --- |
-| Boas-vindas | 0%–15% | 0,66 → 1 |
-| Apresentação | 15%–32% | 3,5 → 0,05 |
-| Créditos | 32%–52% | 0,1 → 1 |
-| Déborah M. | 52%–70% | 0,1 → 1 |
-| Culas G. | 70%–88% | 0,1 → 1 |
-| Ver mais | 88%–100% | 0,5 → 1 |
+| Boas-vindas | 0%–13% | 0,66 → 1 |
+| Apresentação | 13%–28% | 3,5 → 0,05 |
+| Créditos | 28%–45% | 0,1 → 1 |
+| Déborah M. | 45%–60% | 0,1 → 1 |
+| Culas G. | 60%–76% | 0,1 → 1 |
+| Personagens clássicos | 76%–90% | 0,18 → 1 |
+| Ver mais | 90%–100% | 0,5 → 1 |
 
 - **Cenas e progressão**. Edite `TIMELINE` em [js/scroll-animation.js](js/scroll-animation.js). Cada `end` marca o fim da cena no progresso total de 0 a 1 e o início da seguinte. Mantenha os finais em ordem crescente e o último em 1. `scale` e `offset` controlam a escala e o deslocamento vertical, em frações do diâmetro do círculo. `fade` indica onde a entrada termina e a saída começa, em frações da cena. `preview` indica onde o marcador leva o visitante. Na apresentação, `baseScale` relaciona a escala 3,5 à largura máxima do título SVG.
-- **Anéis, paleta e rolagem**. Edite as variáveis em [css/styles.css](css/styles.css). `--iris-size` define o diâmetro do círculo e da máscara, `--ring-width` ajusta a largura dos anéis e `--timeline-height` define a altura total da página em unidades de viewport. O padrão é 600.
+- **Anéis, paleta e rolagem**. Edite as variáveis em [css/styles.css](css/styles.css). `--iris-size` define o diâmetro do círculo e da máscara, `--ring-width` ajusta a largura dos anéis e `--timeline-height` define a altura total da página em unidades de viewport. O padrão é 680.
 - **Textos e curvas**. Edite os textos e os caminhos SVG em [index.html](index.html). Ao renomear um título em arco, atualize também o respectivo `h2` acessível e o nome no marcador.
 - **Retratos**. Substitua [debora.webp](assets/images/debora.webp) e [culas.webp](assets/images/culas.webp) em `assets/images/`. As imagens provisórias têm 480 × 480 px e fundo transparente. Prefira fotos quadradas com uma margem ao redor do cabelo. Atualize o atributo `alt` de cada imagem para descrever a fotografia definitiva.
 - **Efeitos e transição**. Ajuste `BURST_POSITIONS` em [js/particles.js](js/particles.js) para alterar a posição dos fogos e o ponto da cena em que aparecem. [css/animations.css](css/animations.css) reúne a seta, a pulsação e o fechamento de íris. O destino está nos links de [index.html](index.html).
 
-A preferência de movimento reduzido mantém as seis cenas com cortes diretos, encurta a rolagem para 300 unidades de viewport e abre o convite imediatamente. Sem JavaScript, o link **Pular abertura** dá acesso ao convite, e o PHP exibe o resultado do formulário em uma página de retorno.
+A preferência de movimento reduzido mantém as sete cenas com cortes diretos, encurta a rolagem para 300 unidades de viewport e abre o convite imediatamente. Sem JavaScript, o link **Pular abertura** dá acesso ao convite, e o PHP exibe o resultado do formulário em uma página de retorno.
 
 ## Recursos visuais
 
