@@ -1,0 +1,301 @@
+.invitation-page {
+  --event-width: 65rem;
+  --event-radius: 1.25rem;
+  --event-line: rgb(255 209 102 / 23%);
+  --event-muted: #d4d8e5;
+  --event-surface: #111e35;
+  --event-error: #ffd0bd;
+  --event-padding: clamp(var(--space-4), 4vw, 2rem);
+  background: radial-gradient(ellipse at center 20%, var(--midnight) 22%, var(--ink) 76%);
+}
+
+.invitation-hero {
+  --iris-size: min(84vw, 33rem);
+  --lettering-size: min(100vw, calc(var(--iris-size) * 1.2));
+  position: relative;
+  height: auto;
+  min-height: max(26rem, calc(var(--lettering-size) + 4.25rem));
+  padding: var(--space-4) 0 2.5rem;
+}
+
+.hero-art {
+  z-index: var(--layer-scenes);
+  width: min(98vw, calc(var(--iris-size) * 1.21));
+  filter: drop-shadow(0 .45rem .8rem rgb(4 11 28 / 65%));
+  transform: translateY(calc(var(--iris-size) * .035 + var(--space-3)));
+}
+
+.hero-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0 0 48% 48% / 0 0 26% 26%;
+  -webkit-mask: url("../assets/images/homeinvite-mask.svg") center / 100% 100% no-repeat;
+  mask: url("../assets/images/homeinvite-mask.svg") center / 100% 100% no-repeat;
+}
+
+.hero-lettering {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: var(--layer-title);
+  width: var(--lettering-size);
+  overflow: visible;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.hero-lettering text {
+  fill: var(--cream);
+  stroke: var(--brown);
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+  paint-order: stroke fill;
+  text-anchor: middle;
+  font-family: var(--font-display);
+}
+
+.hero-lettering-title {
+  font-size: 49px;
+  filter: drop-shadow(0 3px 0 var(--copper));
+}
+
+.hero-lettering-title tspan {
+  fill: var(--gold);
+  font-size: 1.12em;
+}
+
+.hero-lettering-date {
+  font-size: 30px;
+}
+
+.invitation-page .invite-button {
+  font: 400 1.1rem/1.1 var(--font-display);
+  cursor: pointer;
+}
+
+.invitation-content {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: var(--space-4);
+  width: min(calc(100% - 2 * var(--space-4)), var(--event-width));
+  margin: -2rem auto 0;
+}
+
+.event-card {
+  padding: var(--event-padding);
+  border: 1px solid var(--event-line);
+  border-radius: var(--event-radius);
+  background: var(--event-surface);
+  box-shadow: 0 .75rem 2rem rgb(4 11 28 / 28%);
+}
+
+.event-card h2,
+.event-link,
+.field-label {
+  color: var(--gold-light);
+}
+
+.event-card h2 {
+  font: 400 clamp(1.35rem, 3vw, 2rem)/1.1 var(--font-display);
+}
+
+.countdown-card {
+  width: min(100%, 43rem);
+  justify-self: center;
+  text-align: center;
+}
+
+.countdown:not([hidden]) + .invite-button {
+  margin-top: var(--space-4);
+}
+
+.countdown-card .icon {
+  font-size: inherit;
+}
+
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(var(--space-1), 2vw, var(--space-3));
+  margin: var(--space-4) 0 0;
+}
+
+.countdown-grid div {
+  display: flex;
+  flex-direction: column-reverse;
+  padding: var(--space-2) var(--space-1);
+  border: 1px solid var(--event-line);
+  border-radius: .75rem;
+  background: var(--midnight);
+}
+
+.countdown-grid dt {
+  color: var(--event-muted);
+  font-size: clamp(.625rem, 2.5vw, var(--text-small));
+}
+
+.countdown-grid dd {
+  margin: 0;
+  color: var(--gold);
+  font: 400 clamp(1.25rem, 5.5vw, 2.75rem)/1.15 var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown-card [data-event-started] {
+  margin-top: var(--space-3);
+}
+
+.event-details {
+  display: grid;
+  gap: inherit;
+}
+
+.detail-card {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: var(--space-2);
+  color: var(--event-muted);
+}
+
+.detail-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-bottom: var(--space-1);
+  color: var(--gold);
+}
+
+.detail-icon--venue {
+  --icon-source: url("../assets/icons/location-dot.svg");
+}
+
+.detail-icon--music {
+  --icon-source: url("../assets/icons/music.svg");
+}
+
+.detail-name {
+  color: var(--cream);
+  font-weight: 700;
+}
+
+.event-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--target-min);
+  font-weight: 700;
+  text-underline-offset: .25em;
+}
+
+.rsvp-card {
+  display: grid;
+  gap: var(--space-6);
+  scroll-margin-top: var(--space-4);
+}
+
+.rsvp-copy {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+}
+
+.rsvp-copy p {
+  color: var(--event-muted);
+}
+
+.rsvp-copy .rsvp-deadline {
+  color: var(--gold-light);
+  font-weight: 700;
+}
+
+.rsvp-form fieldset {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.field-label {
+  font-weight: 700;
+}
+
+.rsvp-form input[name="nome"] {
+  width: 100%;
+  min-height: 3rem;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--cream-line);
+  border-radius: .65rem;
+  background: var(--midnight);
+  color: var(--cream);
+  font: inherit;
+}
+
+.certainty-check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--target-min);
+  color: var(--event-muted);
+  font-size: .9375rem;
+  cursor: pointer;
+}
+
+.certainty-check input {
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0;
+  accent-color: var(--gold);
+}
+
+.rsvp-form button {
+  justify-self: start;
+}
+
+.rsvp-form button:disabled {
+  opacity: .65;
+  cursor: wait;
+}
+
+.rsvp-status:not(:empty) {
+  margin-top: var(--space-3);
+  color: var(--gold-light);
+}
+
+.rsvp-status[data-error] {
+  color: var(--event-error);
+}
+
+.invitation-footer {
+  padding: var(--space-3) var(--space-4) var(--space-6);
+  text-align: center;
+}
+
+.rsvp-result {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: var(--space-4);
+}
+
+.rsvp-result .event-card {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+  width: min(100%, 32rem);
+}
+
+@media (min-width: 44rem) {
+  .event-details,
+  .rsvp-card {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .invitation-content {
+    gap: var(--space-6);
+  }
+}

@@ -1,0 +1,65 @@
+.scroll-cue .icon {
+  animation: scroll-nudge 1.85s ease-in-out infinite;
+}
+
+.skip-link,
+.invite-button {
+  transition: color var(--control-transition), background-color var(--control-transition),
+              box-shadow var(--control-transition), border-color var(--control-transition);
+}
+
+.invite-button::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border: 1px solid var(--gold);
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.scene--invite[data-interactive] .invite-button::after {
+  animation: invite-pulse 2.35s ease-out infinite;
+}
+
+[data-stage] {
+  clip-path: circle(75vmax at center);
+}
+
+@supports (height: 100dvh) {
+  [data-stage] {
+    clip-path: circle(75dvmax at center);
+  }
+}
+
+[data-stage].is-closing {
+  clip-path: circle(0 at center);
+  transition: clip-path var(--iris-duration) cubic-bezier(.67, .04, .94, .49);
+}
+
+@keyframes scroll-nudge {
+  0%, 100% { transform: translateY(-2px); }
+  50% { transform: translateY(3px); }
+}
+
+@keyframes invite-pulse {
+  0% { opacity: .68; transform: scale(1); }
+  75%, 100% { opacity: 0; transform: scale(1.13, 1.29); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --timeline-height: 300;
+  }
+
+  .scroll-cue .icon,
+  .scene--invite[data-interactive] .invite-button::after {
+    animation: none;
+  }
+
+  .skip-link,
+  .invite-button,
+  [data-stage].is-closing {
+    transition: none;
+  }
+}
