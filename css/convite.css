@@ -16,22 +16,22 @@
   height: auto;
   min-height: max(26rem, calc(var(--lettering-size) + 4.25rem));
   padding: var(--space-4) 0 2.5rem;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .hero-art {
   z-index: var(--layer-scenes);
-  width: min(98vw, calc(var(--iris-size) * 1.21));
+  width: min(108vw, calc(var(--iris-size) * 1.32));
   filter: drop-shadow(0 .45rem .8rem rgb(4 11 28 / 65%));
-  transform: translateY(calc(var(--iris-size) * .035 + var(--space-3)));
+  transform: translateY(var(--space-3));
 }
 
 .hero-art img {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 0 0 48% 48% / 0 0 26% 26%;
-  -webkit-mask: url("../assets/images/homeinvite-mask.svg") center / 100% 100% no-repeat;
-  mask: url("../assets/images/homeinvite-mask.svg") center / 100% 100% no-repeat;
+  -webkit-mask: url("../assets/images/homeinvitebabys-mask.svg") center / 100% 100% no-repeat;
+  mask: url("../assets/images/homeinvitebabys-mask.svg") center / 100% 100% no-repeat;
 }
 
 .hero-lettering {
