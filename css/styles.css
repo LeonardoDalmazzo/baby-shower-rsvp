@@ -40,7 +40,7 @@
   --layer-controls: 4;
   --control-transition: 160ms ease-out;
   --iris-duration: 620ms;
-  --timeline-height: 600;
+  --timeline-height: 680;
 }
 
 *,
@@ -347,6 +347,22 @@ html[data-enhanced] .opening {
   filter: drop-shadow(0 2px 2px rgb(100 34 13 / 56%));
 }
 
+.scene--characters {
+  position: absolute;
+  z-index: var(--layer-scenes);
+  width: min(98vw, calc(var(--iris-size) * 1.2));
+  filter: drop-shadow(0 .45rem .8rem rgb(4 11 28 / 65%));
+}
+
+.scene--characters img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0 0 48% 48% / 0 0 26% 26%;
+  -webkit-mask: url("../assets/images/homeinvite-mask.svg") center / 100% 100% no-repeat;
+  mask: url("../assets/images/homeinvite-mask.svg") center / 100% 100% no-repeat;
+}
+
 .stage-header {
   position: absolute;
   inset: max(var(--frame-gap), env(safe-area-inset-top)) max(var(--frame-gap), env(safe-area-inset-right))
@@ -428,6 +444,7 @@ html[data-enhanced] .opening {
   position: absolute;
   inset: auto auto max(var(--frame-gap), env(safe-area-inset-bottom));
   z-index: var(--layer-controls);
+  max-width: calc(100% - 2 * var(--space-2));
   padding-inline: var(--space-2);
 }
 
@@ -437,10 +454,16 @@ html[data-enhanced] .opening {
   list-style: none;
 }
 
+.timeline li {
+  flex: 0 1 var(--target-min);
+  min-width: 0;
+}
+
 .timeline button {
   display: grid;
   place-items: center;
   width: var(--target-min);
+  max-width: 100%;
   height: var(--target-min);
   padding: 0;
   border: 0;

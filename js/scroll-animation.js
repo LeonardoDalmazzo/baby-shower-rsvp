@@ -1,12 +1,13 @@
 const TIMELINE = [
-  { id: "welcome", end: .15, scale: [.66, 1], fade: [0, .68], offset: [0, -.025], preview: 0 },
+  { id: "welcome", end: .13, scale: [.66, 1], fade: [0, .68], offset: [0, -.025], preview: 0 },
   {
-    id: "announcement", end: .32, scale: [3.5, .05], fade: [.15, .77],
+    id: "announcement", end: .28, scale: [3.5, .05], fade: [.15, .77],
     offset: [-.04, 0], baseScale: 3.5, preview: .18,
   },
-  { id: "credits", end: .52, scale: [.1, 1], fade: [.19, .73], offset: [.035, 0], preview: .58 },
-  { id: "debora", end: .70, scale: [.1, 1], fade: [.19, .73], offset: [.055, 0], preview: .58 },
-  { id: "culas", end: .88, scale: [.1, 1], fade: [.19, .73], offset: [.055, 0], preview: .58 },
+  { id: "credits", end: .45, scale: [.1, 1], fade: [.19, .73], offset: [.035, 0], preview: .58 },
+  { id: "debora", end: .60, scale: [.1, 1], fade: [.19, .73], offset: [.055, 0], preview: .58 },
+  { id: "culas", end: .76, scale: [.1, 1], fade: [.19, .73], offset: [.055, 0], preview: .58 },
+  { id: "characters", end: .90, scale: [.18, 1], fade: [.20, .75], offset: [.03, .05], preview: .65 },
   { id: "invite", end: 1, scale: [.5, 1], fade: [.35, 1], offset: [.02, 0], preview: 1 },
 ];
 
