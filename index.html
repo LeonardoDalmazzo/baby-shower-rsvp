@@ -5,11 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="Acompanhe a abertura animada do convite para o chá de bebê do Arthur.">
   <meta name="theme-color" content="#08152E">
+  <link rel="icon" href="assets/images/emblema-corinthiano.svg" type="image/svg+xml">
   <title>Chá de bebê do Arthur</title>
   <link rel="preload" href="assets/fonts/lilita-one.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/animations.css">
   <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/music.js"></script>
 </head>
 <body class="opening">
   <div class="iris-backdrop" aria-hidden="true"></div>
@@ -125,6 +127,11 @@
         Ver mais <span class="icon icon--right" aria-hidden="true"></span>
       </a>
     </div>
+    <button class="sound-control" type="button" data-music-toggle aria-label="Ativar música" hidden>
+      <span class="icon icon--play" aria-hidden="true"></span>
+      <span class="icon icon--pause" aria-hidden="true"></span>
+    </button>
+    <audio loop preload="metadata" src="assets/audio/looney-tunes-theme.mp3" data-background-music data-start-on-entry></audio>
   </main>
 </body>
 </html>
