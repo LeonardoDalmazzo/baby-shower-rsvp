@@ -512,7 +512,14 @@ textarea.field { resize: vertical; }
 @keyframes dialog-in { from { opacity: 0; transform: translateY(.6rem); } }
 @keyframes dialog-out { to { opacity: 0; transform: translateY(.4rem); } }
 
-.invitation-footer { padding: var(--space-4); background: var(--midnight); text-align: center; }
+.invitation-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--midnight);
+}
 .invitation-footer .event-link { color: var(--gold-light); }
 .rsvp-result { display: grid; place-items: center; min-height: 100vh; padding: var(--space-4); }
 .rsvp-result .event-card { display: grid; justify-items: start; gap: var(--space-3); width: min(100%, 32rem); }
