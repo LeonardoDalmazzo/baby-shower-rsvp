@@ -31,42 +31,45 @@
           <span class="icon icon--down"></span>
         </span>
       </section>
-
-      <section class="scene scene--credits" data-scene="credits" aria-hidden="true">
-        <h2 class="credits-intro">Uma produção de</h2>
-        <p class="display-text credits-names">Déborah Mesquita<br>&amp; Lucas Garcia</p>
-      </section>
-
-      <section class="scene portrait" data-scene="debora" aria-hidden="true">
-        <h2 class="sr-only">Déborah M.</h2>
-        <svg class="portrait-title" viewBox="0 0 240 64" aria-hidden="true" focusable="false">
-          <path id="debora-arc" d="M 12 53 Q 120 4 228 53" fill="none"/>
-          <text class="curved-type"><textPath href="#debora-arc" startOffset="50%">Déborah M.</textPath></text>
-        </svg>
-        <div class="portrait-frame">
-          <img class="portrait-photo" src="assets/images/deborah-m.webp" width="720" height="720"
-               alt="Déborah sorrindo com a camisa do Corinthians." decoding="async">
-        </div>
-      </section>
-
-      <section class="scene portrait" data-scene="lucas" aria-hidden="true">
-        <h2 class="sr-only">Lucas G.</h2>
-        <svg class="portrait-title" viewBox="0 0 240 64" aria-hidden="true" focusable="false">
-          <path id="lucas-arc" d="M 12 53 Q 120 4 228 53" fill="none"/>
-          <text class="curved-type"><textPath href="#lucas-arc" startOffset="50%">Lucas G.</textPath></text>
-        </svg>
-        <div class="portrait-frame">
-          <img class="portrait-photo" src="assets/images/lucas-g.webp" width="720" height="720"
-               alt="Lucas usando boné e camiseta da Gaviões da Fiel." decoding="async">
-        </div>
-      </section>
-      <section class="scene couple-photo" data-scene="casal" aria-label="Casal" aria-hidden="true">
-        <img src="assets/images/casal.webp" width="742" height="960" alt="Déborah e Lucas se olham, abraçados." decoding="async">
-      </section>
-      <section class="scene couple-photo" data-scene="casal-01" aria-label="Casal no quadriciclo" aria-hidden="true">
-        <img src="assets/images/casal-01.webp" width="960" height="857" alt="Déborah e Lucas em um quadriciclo com os personagens dos Looney Tunes." decoding="async">
-      </section>
     </div>
+
+    <section class="scene scene--credits" data-scene="credits" aria-hidden="true">
+      <h2 class="sr-only">Uma produção de Déborah Mesquita &amp; Lucas Garcia</h2>
+      <svg class="credits-title" viewBox="0 0 320 111" aria-hidden="true" focusable="false">
+        <defs>
+          <path id="credits-intro" d="M 8 65 Q 160 -9 312 65"/>
+          <path id="credits-deborah" d="M 8 99 Q 160 22 312 99"/>
+          <path id="credits-lucas" d="M 8 129 Q 160 52 312 129"/>
+        </defs>
+        <text class="curved-type credits-intro"><textPath href="#credits-intro" startOffset="50%">Uma produção de</textPath></text>
+        <text class="curved-type credits-name"><textPath href="#credits-deborah" startOffset="50%">Déborah Mesquita</textPath></text>
+        <text class="curved-type credits-name"><textPath href="#credits-lucas" startOffset="50%">&amp; Lucas Garcia</textPath></text>
+      </svg>
+      <img src="assets/images/casal.webp" width="891" height="1440" alt="Déborah e Lucas se olham, abraçados." decoding="async">
+    </section>
+
+    <section class="scene portrait" data-scene="debora" aria-hidden="true">
+      <h2 class="sr-only">Déborah M.</h2>
+      <svg class="portrait-title" viewBox="0 0 240 64" aria-hidden="true" focusable="false">
+        <path id="debora-arc" d="M 12 53 Q 120 4 228 53" fill="none"/>
+        <text class="curved-type"><textPath href="#debora-arc" startOffset="50%">Déborah M.</textPath></text>
+      </svg>
+      <img class="portrait-photo" src="assets/images/deborah-m.webp" width="1199" height="1440"
+           alt="Déborah sorrindo com a camisa do Corinthians." decoding="async">
+    </section>
+
+    <section class="scene portrait" data-scene="lucas" aria-hidden="true">
+      <h2 class="sr-only">Lucas G.</h2>
+      <svg class="portrait-title" viewBox="0 0 240 64" aria-hidden="true" focusable="false">
+        <path id="lucas-arc" d="M 12 53 Q 120 4 228 53" fill="none"/>
+        <text class="curved-type"><textPath href="#lucas-arc" startOffset="50%">Lucas G.</textPath></text>
+      </svg>
+      <img class="portrait-photo" src="assets/images/lucas-g.webp" width="1056" height="1440"
+           alt="Lucas usando boné e camiseta da Gaviões da Fiel." decoding="async">
+    </section>
+    <section class="scene couple-photo" data-scene="casal-01" aria-label="Casal no quadriciclo" aria-hidden="true">
+      <img src="assets/images/casal-01.webp" width="1280" height="1054" alt="Déborah e Lucas em um quadriciclo com os personagens dos Looney Tunes." decoding="async">
+    </section>
 
     <section class="scene scene--announcement" data-scene="announcement" aria-hidden="true">
       <h2 class="sr-only">Apresentando um novo Mesquita</h2>
@@ -115,7 +118,6 @@
         <li><button type="button" data-jump="credits" title="Créditos"><span class="sr-only">Créditos</span></button></li>
         <li><button type="button" data-jump="debora" title="Déborah M."><span class="sr-only">Déborah M.</span></button></li>
         <li><button type="button" data-jump="lucas" title="Lucas G."><span class="sr-only">Lucas G.</span></button></li>
-        <li><button type="button" data-jump="casal" title="Casal"><span class="sr-only">Casal</span></button></li>
         <li><button type="button" data-jump="casal-01" title="Casal no quadriciclo"><span class="sr-only">Casal no quadriciclo</span></button></li>
         <li><button type="button" data-jump="characters" title="Personagens clássicos"><span class="sr-only">Personagens clássicos</span></button></li>
         <li><button type="button" data-jump="invite" title="Ver mais"><span class="sr-only">Ver mais</span></button></li>

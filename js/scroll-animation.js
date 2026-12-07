@@ -1,17 +1,16 @@
-const PHOTO = { scale: [.1, 1], fade: [.18, .81], growUntil: .55, offset: [0, 0], preview: .67 };
+const PHOTO = { fade: [.15, .86], zoomEnd: .82, offset: [0, 0], preview: .83 };
 
 const TIMELINE = [
-  { id: "welcome", end: .095, scale: [.66, 1], fade: [0, .68], offset: [0, -.025], preview: 0 },
+  { id: "welcome", end: .108, scale: [.66, 1], fade: [0, .68], offset: [0, -.025], preview: 0 },
   {
-    id: "announcement", end: .205, scale: [3.5, .05], fade: [.15, .77],
+    id: "announcement", end: .233, scale: [3.5, .05], fade: [.15, .77],
     offset: [-.04, 0], baseScale: 3.5, preview: .18,
   },
-  { id: "credits", end: .33, scale: [.1, 1], fade: [.19, .73], offset: [.035, 0], preview: .58 },
-  { ...PHOTO, id: "debora", end: .45 },
-  { ...PHOTO, id: "lucas", end: .57 },
-  { ...PHOTO, id: "casal", end: .69 },
-  { ...PHOTO, id: "casal-01", end: .81 },
-  { id: "characters", end: .925, scale: [.18, 1], fade: [.20, .75], offset: [.03, .05], preview: .65 },
+  { ...PHOTO, id: "credits", end: .375, scale: [.1, 1] },
+  { ...PHOTO, id: "debora", scale: [.12, .95], end: .511 },
+  { ...PHOTO, id: "lucas", scale: [.12, .90], end: .648 },
+  { ...PHOTO, id: "casal-01", scale: [.12, 1.01], end: .784 },
+  { id: "characters", end: .915, scale: [.18, 1], fade: [.20, .75], offset: [.03, .05], preview: .65 },
   { id: "invite", end: 1, scale: [.5, 1], fade: [.35, 1], offset: [.02, 0], preview: 1 },
 ];
 
@@ -48,8 +47,9 @@ export function startScrollAnimation({ stage, timeline, motion, celebration }) {
     const enter = fadeIn === 0 ? 1 : smoothstep(local / fadeIn);
     const leave = fadeOut === 1 ? 1 : 1 - smoothstep((local - fadeOut) / (1 - fadeOut));
     const opacity = reduced ? 1 : enter * leave;
-    const easing = scene.id === "announcement" ? smoothstep(local) : easeOut(clamp(local / (scene.growUntil ?? 1)));
-    const restingScale = scene.id === "announcement" ? .68 : 1;
+    const easing = scene.zoomEnd ? smoothstep(local / scene.zoomEnd)
+      : scene.id === "announcement" ? smoothstep(local) : easeOut(local);
+    const restingScale = scene.id === "announcement" ? .68 : scene.scale[1];
     const scale = reduced ? restingScale : lerp(...scene.scale, easing) / (scene.baseScale ?? 1);
     const offset = reduced ? 0 : lerp(...scene.offset, easing);
     const interactive = scene.id === "invite" && opacity >= .65;
