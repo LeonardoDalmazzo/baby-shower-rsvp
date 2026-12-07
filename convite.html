@@ -67,23 +67,64 @@
         <audio preload="none" loop data-background-music src="assets/audio/looney-tunes-theme.mp3"></audio>
         <p class="music-status" data-music-status role="status"></p>
       </section>
+    </div>
 
-      <div class="event-details">
-        <section class="event-card detail-card" aria-labelledby="venue-title">
-          <span class="icon detail-icon detail-icon--venue" aria-hidden="true"></span>
-          <h2 id="venue-title">Onde será</h2>
-          <p class="detail-name">Salão de Festas Bicudo's</p>
-          <p>Rua Manoel Barbosa, nº 235/239<br>Pirituba, São Paulo – SP</p>
-          <a class="event-link" href="https://www.google.com/maps/search/?api=1&amp;query=Sal%C3%A3o%20de%20Festas%20Bicudo%27s%2C%20Rua%20Manoel%20Barbosa%2C%20235%2F239%2C%20Pirituba%2C%20S%C3%A3o%20Paulo%2C%20SP">
-            Abrir no mapa <span class="icon icon--right" aria-hidden="true"></span>
-          </a>
-        </section>
-        <section class="event-card detail-card" aria-labelledby="program-title">
-          <span class="icon detail-icon icon--music" aria-hidden="true"></span>
-          <h2 id="program-title">Programação</h2>
-          <p class="detail-name">Feijoada e show de samba ao vivo</p>
-        </section>
+    <section class="venue" aria-labelledby="venue-title">
+      <div class="ribbon-frame">
+        <div class="ribbon" data-ribbon>
+          <div class="ribbon-track">
+            <p class="ribbon-line">
+              <span>Rua Manoel Barbosa, nº 235/239, Pirituba, São Paulo – SP</span>
+              <span>Domingo, 07 de março de 2027</span>
+              <span>A partir das 13h</span>
+            </p>
+          </div>
+        </div>
       </div>
+      <div class="venue-stop content-width">
+        <div class="venue-location">
+          <span class="icon icon--venue" aria-hidden="true"></span>
+          <div>
+            <h2 id="venue-title">Salão de Festas Bicudo's</h2>
+            <a class="event-link" href="https://www.google.com/maps/search/?api=1&amp;query=Sal%C3%A3o%20de%20Festas%20Bicudo%27s%2C%20Rua%20Manoel%20Barbosa%2C%20235%2F239%2C%20Pirituba%2C%20S%C3%A3o%20Paulo%2C%20SP">Abrir no Google Maps <span class="icon icon--right" aria-hidden="true"></span></a>
+          </div>
+        </div>
+        <button class="motion-control" type="button" data-ribbon-control hidden>
+          <span class="icon" aria-hidden="true"></span><span data-ribbon-label>Pausar faixa</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="feast content-width" aria-labelledby="feast-title">
+      <div class="chapter-copy">
+        <p class="chapter-label">O sabor da festa</p>
+        <h2 class="chapter-title" id="feast-title">Uma feijoada para reunir a turma!</h2>
+        <p>Nada melhor do que reunir pessoas especiais para celebrar a chegada do Arthur com uma deliciosa feijoada. Venha compartilhar esse momento com a gente!</p>
+        <p class="time-stamp">Feijoada a partir das 13h.</p>
+      </div>
+      <div class="feast-art">
+        <img src="assets/images/feijoada%20looney%20tunes%20turma.webp" width="1440" height="804"
+             alt="Pernalonga e a turma reunidos ao redor de uma panela de feijoada, sob bandeirinhas coloridas." loading="lazy" decoding="async">
+      </div>
+    </section>
+
+    <div class="final-chapters" data-chapters>
+      <section class="samba" aria-labelledby="samba-title">
+        <div class="samba-rings" aria-hidden="true"></div>
+        <div class="samba-stage content-width">
+          <div class="chapter-copy">
+            <p class="chapter-label">A festa continua</p>
+            <h2 class="chapter-title" id="samba-title">Agora é hora do samba!</h2>
+            <p class="samba-act">Grupo Tudo Azul</p>
+            <p>Para deixar esse dia ainda mais especial, teremos muita música e samba ao vivo com o Grupo Tudo Azul.</p>
+            <p class="time-stamp"><span class="icon icon--music" aria-hidden="true"></span> Das 17h às 19h.</p>
+          </div>
+          <div class="samba-portrait">
+            <img src="assets/images/parallax%20grupo%20de%20samba.webp" width="850" height="1138"
+                 alt="Integrantes do Grupo Tudo Azul com os personagens dos Looney Tunes e o logotipo do grupo." loading="lazy" decoding="async">
+          </div>
+        </div>
+      </section>
 
       <section id="rsvp" class="rsvp-section" aria-labelledby="rsvp-title">
         <div class="rsvp-layout content-width">

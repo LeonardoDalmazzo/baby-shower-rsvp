@@ -1,3 +1,5 @@
+import { startInviteScenes } from "./invite-scenes.js";
+
 const eventTime = Date.parse(document.querySelector("[data-event-time]").dateTime);
 const countdown = document.querySelector("[data-countdown]");
 const countdownTitle = countdown.querySelector("[data-countdown-title]");
@@ -164,3 +166,5 @@ form.addEventListener("submit", async (event) => {
     status.focus();
   }
 });
+
+startInviteScenes();
