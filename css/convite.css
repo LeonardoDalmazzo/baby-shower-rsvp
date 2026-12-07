@@ -139,8 +139,43 @@
   text-align: center;
 }
 
-.countdown:not([hidden]) + .invite-button {
+.countdown-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+.countdown:not([hidden]) + .countdown-actions {
   margin-top: var(--space-4);
+}
+
+.music-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--target-min);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--event-control-line);
+  border-radius: var(--radius-pill);
+  background: var(--event-surface);
+  color: var(--event-accent);
+  font: inherit;
+  font-size: var(--text-small);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.music-toggle:hover,
+.music-toggle:active {
+  background: var(--event-lilac);
+}
+
+.music-status:not(:empty) {
+  margin-top: var(--space-3);
+  color: var(--event-error);
+  font-size: var(--text-small);
 }
 
 .countdown-card .icon {
@@ -223,7 +258,7 @@
   --icon-source: url("../assets/icons/location-dot.svg");
 }
 
-.detail-icon--music {
+.icon--music {
   --icon-source: url("../assets/icons/music.svg");
 }
 

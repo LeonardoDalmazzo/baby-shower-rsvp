@@ -53,9 +53,17 @@
           </dl>
           <p data-event-started hidden>Chegou o dia do chá de bebê do Arthur!</p>
         </div>
-        <a class="invite-button" href="#rsvp">
-          Confirmar presença <span class="icon icon--down" aria-hidden="true"></span>
-        </a>
+        <div class="countdown-actions">
+          <a class="invite-button" href="#rsvp">
+            Confirmar presença <span class="icon icon--down" aria-hidden="true"></span>
+          </a>
+          <button class="music-toggle" type="button" data-music-toggle hidden>
+            <span class="icon icon--music" aria-hidden="true"></span>
+            <span data-music-label>Ativar música</span>
+          </button>
+        </div>
+        <audio preload="none" data-background-music data-src="assets/audio/looney-tunes-theme.mp3"></audio>
+        <p class="music-status" data-music-status role="status"></p>
       </section>
 
       <div class="event-details">
@@ -69,7 +77,7 @@
           </a>
         </section>
         <section class="event-card detail-card" aria-labelledby="program-title">
-          <span class="icon detail-icon detail-icon--music" aria-hidden="true"></span>
+          <span class="icon detail-icon icon--music" aria-hidden="true"></span>
           <h2 id="program-title">Programação</h2>
           <p class="detail-name">Feijoada e show de samba ao vivo</p>
         </section>

@@ -90,3 +90,44 @@ form.addEventListener("submit", async (event) => {
     status.focus();
   }
 });
+
+const music = document.querySelector("[data-background-music]");
+const musicToggle = document.querySelector("[data-music-toggle]");
+const musicLabel = musicToggle.querySelector("[data-music-label]");
+const musicStatus = document.querySelector("[data-music-status]");
+
+function showMusicError() {
+  musicLabel.textContent = "Ativar música";
+  musicStatus.textContent = "Não foi possível tocar a música. Tente novamente.";
+}
+
+function syncMusicLabel() {
+  musicLabel.textContent = music.paused ? "Ativar música" : "Pausar música";
+}
+
+async function playMusic() {
+  try {
+    await music.play();
+    syncMusicLabel();
+  } catch (error) {
+    if (error.name !== "AbortError") showMusicError();
+  }
+}
+
+music.volume = .35;
+musicToggle.hidden = false;
+music.addEventListener("playing", syncMusicLabel);
+music.addEventListener("pause", syncMusicLabel);
+music.addEventListener("error", showMusicError);
+music.addEventListener("ended", playMusic);
+
+musicToggle.addEventListener("click", () => {
+  if (!music.paused) {
+    music.pause();
+    return;
+  }
+
+  musicStatus.textContent = "";
+  if (!music.hasAttribute("src") || music.error) music.src = music.dataset.src;
+  playMusic();
+});
