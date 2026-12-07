@@ -14,11 +14,11 @@ O Live Server permite conferir a abertura, o convite, a contagem e o layout do f
 
 1. Em [rsvp.php](rsvp.php), preencha `RSVP_TO` com o e-mail que receberá as confirmações e `RSVP_FROM` com uma caixa criada no domínio hospedado. Se a hospedagem fornecer essas variáveis de ambiente, elas têm prioridade sobre os valores do arquivo.
 2. Publique `index.html`, `convite.html`, `rsvp.php` e as pastas `assets/`, `css/` e `js/` no mesmo diretório público do site. Use a hospedagem PHP da HostGator para processar o formulário.
-3. Faça uma confirmação de teste pela página publicada e verifique a caixa de entrada do destinatário. O formulário usa a função `mail()` do PHP e envia somente o nome do convidado e a confirmação, sem banco de dados. Se a mensagem não chegar, verifique também o spam e os registros de e-mail do domínio. [Ajuda da HostGator sobre falhas de envio](https://suporte.hostgator.com.br/hc/pt-br/articles/30811296502803-Como-resolver-falhas-de-envio-e-recebimento-de-e-mails)
+3. Faça uma confirmação de teste pela página publicada e verifique a caixa de entrada do destinatário. O formulário usa a função `mail()` do PHP e encaminha nome, telefone, confirmação de presença e mensagem opcional ao destinatário configurado. Os dados ficam no e-mail, sem lista pública ou banco de dados. Se a mensagem não chegar, verifique também o spam e os registros de e-mail do domínio. [Ajuda da HostGator sobre falhas de envio](https://suporte.hostgator.com.br/hc/pt-br/articles/30811296502803-Como-resolver-falhas-de-envio-e-recebimento-de-e-mails)
 
 ## Atualizar o convite
 
-- Edite [convite.html](convite.html) para atualizar endereço, mapa ou programação. O nome do grupo pode ser inserido na seção **Programação** quando for confirmado.
+- Edite [convite.html](convite.html) para atualizar endereço, mapa ou programação. A faixa, a seção da feijoada e a cena do Grupo Tudo Azul reúnem os dados do evento.
 - A abertura tenta tocar a música ao entrar e aguarda um gesto se necessário. O controle pausa e retoma a faixa. As duas páginas compartilham a preferência e a posição na mesma aba por meio de `js/music.js`. Para trocar a música, substitua `assets/audio/looney-tunes-theme.mp3`. Em visitas diretas ao convite, use **Ativar música**.
 - A contagem usa a data do elemento `[data-event-time]` em `convite.html`. Ao alterar o evento, atualize o texto exibido, o atributo `datetime` e a data no corpo do e-mail em `rsvp.php`.
 - O RSVP aceita confirmações inclusive durante todo o dia 25 de fevereiro de 2027 no horário de São Paulo. Se o prazo mudar, atualize a data visível e `data-closes-at` em `convite.html`, a mensagem de encerramento em [js/convite.js](js/convite.js) e o horário de corte e sua mensagem em `rsvp.php`.
