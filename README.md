@@ -19,6 +19,7 @@ O Live Server permite conferir a abertura, o convite, a contagem e o layout do f
 ## Atualizar o convite
 
 - Edite [convite.html](convite.html) para atualizar endereço, mapa ou programação. O nome do grupo pode ser inserido na seção **Programação** quando for confirmado.
+- A música de fundo começa quando o visitante toca em **Ativar música**. Para trocar a faixa, substitua o MP3 em `assets/audio/` ou ajuste o `data-src` do elemento `<audio>` em `convite.html`.
 - A contagem usa a data do elemento `[data-event-time]` em `convite.html`. Ao alterar o evento, atualize o texto exibido, o atributo `datetime` e a data no corpo do e-mail em `rsvp.php`.
 - O RSVP aceita confirmações inclusive durante todo o dia 25 de fevereiro de 2027 no horário de São Paulo. Se o prazo mudar, atualize a data visível e `data-closes-at` em `convite.html`, a mensagem de encerramento em [js/convite.js](js/convite.js) e o horário de corte e sua mensagem em `rsvp.php`.
 
