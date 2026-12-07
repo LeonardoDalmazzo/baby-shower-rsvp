@@ -69,6 +69,23 @@ if (($_POST['certeza'] ?? '') !== 'sim') {
     respondToRsvp(422, 'Marque a opção de certeza para confirmar sua presença.');
 }
 
+$phoneField = $_POST['telefone'] ?? '';
+$phone = is_string($phoneField) ? trim($phoneField) : '';
+if (strlen($phone) > 30 || !preg_match('/\A(?:\+?55[ -]?)?(?:\(([1-9]{2})\)|([1-9]{2}))\s?([2-5][0-9]{3}|9[0-9]{4})-?([0-9]{4})\z/', $phone, $parts)) {
+    respondToRsvp(422, 'Informe um telefone fixo ou celular válido com DDD.');
+}
+$areaCode = $parts[1] !== '' ? $parts[1] : $parts[2];
+$phone = "({$areaCode}) {$parts[3]}-{$parts[4]}";
+
+$noteField = $_POST['mensagem'] ?? '';
+if (!is_string($noteField) || strlen($noteField) > 5000) {
+    respondToRsvp(422, 'Use até 1000 caracteres na mensagem.');
+}
+$note = str_replace(["\r\n", "\r"], "\n", $noteField);
+if (!preg_match('/\A.{0,1000}\z/us', $note) || preg_match('/\p{Cc}/u', str_replace(["\n", "\t"], '', $note))) {
+    respondToRsvp(422, 'Use até 1000 caracteres de texto na mensagem.');
+}
+
 $recipient = getenv('RSVP_TO') ?: RSVP_TO;
 $sender = getenv('RSVP_FROM') ?: RSVP_FROM;
 if (!filter_var($recipient, FILTER_VALIDATE_EMAIL) || !filter_var($sender, FILTER_VALIDATE_EMAIL)) {
@@ -77,7 +94,11 @@ if (!filter_var($recipient, FILTER_VALIDATE_EMAIL) || !filter_var($sender, FILTE
 }
 
 $subject = 'RSVP - Cha de bebe do Arthur';
-$message = "Nova confirmação de presença\r\n\r\nNome: {$name}\r\nEvento: 07/03/2027 às 13h\r\n";
+$message = "Nova confirmação de presença\r\n\r\nNome: {$name}\r\nTelefone: {$phone}\r\n"
+    . "Presença confirmada: sim\r\nEvento: 07/03/2027 às 13h\r\n";
+if (trim($note) !== '') {
+    $message .= "\r\nMensagem do convidado:\r\n" . str_replace("\n", "\r\n", trim($note)) . "\r\n";
+}
 $headers = [
     'From' => "Convite do Arthur <{$sender}>",
     'MIME-Version' => '1.0',

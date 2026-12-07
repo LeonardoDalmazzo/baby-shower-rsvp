@@ -49,7 +49,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   :root {
-    --timeline-height: 300;
+    --timeline-height: 346;
   }
 
   .scroll-cue .icon,
@@ -62,4 +62,67 @@
   [data-stage].is-closing {
     transition: none;
   }
+}
+.sound-control {
+  position: absolute;
+  bottom: max(var(--frame-gap), env(safe-area-inset-bottom));
+  right: max(var(--frame-gap), env(safe-area-inset-right));
+  z-index: var(--layer-controls);
+  display: grid;
+  place-items: center;
+  width: var(--target-min);
+  height: var(--target-min);
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  background: var(--midnight);
+  color: var(--gold-light);
+  box-shadow: 0 3px 10px var(--copper);
+  cursor: pointer;
+}
+
+.sound-control::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border: 1px solid var(--gold-light);
+  border-radius: inherit;
+  animation: sound-ring 2.6s ease-out infinite;
+}
+
+.sound-control[data-playing]::before {
+  animation-duration: 4s;
+  border-color: var(--orange-light);
+}
+
+@keyframes sound-ring {
+  from { opacity: .8; transform: scale(.94); }
+  to { opacity: 0; transform: scale(1.15); }
+}
+
+.sound-control .icon {
+  grid-area: 1 / 1;
+  transition: opacity var(--control-transition), transform var(--control-transition);
+}
+
+.icon--play { --icon-source: url("../assets/icons/play.svg"); }
+.icon--pause { --icon-source: url("../assets/icons/pause.svg"); }
+.sound-control:not([data-playing]) .icon--pause,
+.sound-control[data-playing] .icon--play {
+  opacity: 0;
+  transform: scale(.55) rotate(-15deg);
+}
+
+@media (max-width: 37rem) {
+  .timeline {
+    left: max(var(--space-2), env(safe-area-inset-left));
+    right: calc(max(var(--frame-gap), env(safe-area-inset-right)) + var(--target-min) + var(--space-2));
+    padding-inline: var(--space-1);
+  }
+  .timeline ol { justify-content: center; }
+  .timeline button[aria-current="step"]::after { max-width: 85%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sound-control::before { animation: none; }
+  .sound-control .icon { transition: none; }
 }
