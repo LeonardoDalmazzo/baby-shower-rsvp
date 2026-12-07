@@ -31,14 +31,14 @@ O Live Server permite conferir a abertura, o convite, a contagem e o layout do f
 | Apresentação | 13%–28% | 3,5 → 0,05 |
 | Créditos | 28%–45% | 0,1 → 1 |
 | Déborah M. | 45%–60% | 0,1 → 1 |
-| Culas G. | 60%–76% | 0,1 → 1 |
+| Lucas G. | 60%–76% | 0,1 → 1 |
 | Personagens clássicos | 76%–90% | 0,18 → 1 |
 | Ver mais | 90%–100% | 0,5 → 1 |
 
 - **Cenas e progressão**. Edite `TIMELINE` em [js/scroll-animation.js](js/scroll-animation.js). Cada `end` marca o fim da cena no progresso total de 0 a 1 e o início da seguinte. Mantenha os finais em ordem crescente e o último em 1. `scale` e `offset` controlam a escala e o deslocamento vertical, em frações do diâmetro do círculo. `fade` indica onde a entrada termina e a saída começa, em frações da cena. `preview` indica onde o marcador leva o visitante. Na apresentação, `baseScale` relaciona a escala 3,5 à largura máxima do título SVG.
 - **Anéis, paleta e rolagem**. Edite as variáveis em [css/styles.css](css/styles.css). `--iris-size` define o diâmetro do círculo e da máscara, `--ring-width` ajusta a largura dos anéis e `--timeline-height` define a altura total da página em unidades de viewport. O padrão é 680.
 - **Textos e curvas**. Edite os textos e os caminhos SVG em [index.html](index.html). Ao renomear um título em arco, atualize também o respectivo `h2` acessível e o nome no marcador.
-- **Retratos**. Substitua [debora.webp](assets/images/debora.webp) e [culas.webp](assets/images/culas.webp) em `assets/images/`. As imagens provisórias têm 480 × 480 px e fundo transparente. Prefira fotos quadradas com uma margem ao redor do cabelo. Atualize o atributo `alt` de cada imagem para descrever a fotografia definitiva.
+- **Retratos**. Substitua [debora.webp](assets/images/debora.webp) e [lucas.webp](assets/images/lucas.webp) em `assets/images/`. As imagens provisórias têm 480 × 480 px e fundo transparente. Prefira fotos quadradas com uma margem ao redor do cabelo. Atualize o atributo `alt` de cada imagem para descrever a fotografia definitiva.
 - **Efeitos e transição**. Ajuste `BURST_POSITIONS` em [js/particles.js](js/particles.js) para alterar a posição dos fogos e o ponto da cena em que aparecem. [css/animations.css](css/animations.css) reúne a seta, a pulsação e o fechamento de íris. O destino está nos links de [index.html](index.html).
 
 A preferência de movimento reduzido mantém as sete cenas com cortes diretos, encurta a rolagem para 300 unidades de viewport e abre o convite imediatamente. Sem JavaScript, o link **Pular abertura** dá acesso ao convite, e o PHP exibe o resultado do formulário em uma página de retorno.
@@ -56,6 +56,6 @@ A preferência de movimento reduzido mantém as sete cenas com cortes diretos, e
 > Create a photorealistic placeholder portrait of a fictional adult for a Brazilian baby-shower opening. Warm, joyful real studio photography, natural skin texture, centered front-facing head and shoulders, friendly smile, soft golden key and rim light, plain cream crew-neck clothing visible below the neck. Keep the full head including hair within the frame with a small amount of padding and make head prominent. Square image, isolated with a genuine transparent background and a clean natural hair edge. No text, graphic, frame, or prop.
 
 - **Déborah**. Subject is a woman in her early 30s, medium-light warm skin, dark brown softly wavy shoulder-length hair tucked behind one ear and brown eyes.
-- **Culas**. Subject is a man in his early 30s, medium tan skin, dark brown short curly hair and neatly trimmed dark beard.
+- **Lucas**. Subject is a man in his early 30s, medium tan skin, dark brown short curly hair and neatly trimmed dark beard.
 
 </details>

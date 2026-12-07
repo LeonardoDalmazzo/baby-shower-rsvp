@@ -6,7 +6,7 @@ const TIMELINE = [
   },
   { id: "credits", end: .45, scale: [.1, 1], fade: [.19, .73], offset: [.035, 0], preview: .58 },
   { id: "debora", end: .60, scale: [.1, 1], fade: [.19, .73], offset: [.055, 0], preview: .58 },
-  { id: "culas", end: .76, scale: [.1, 1], fade: [.19, .73], offset: [.055, 0], preview: .58 },
+  { id: "lucas", end: .76, scale: [.1, 1], fade: [.19, .73], offset: [.055, 0], preview: .58 },
   { id: "characters", end: .90, scale: [.18, 1], fade: [.20, .75], offset: [.03, .05], preview: .65 },
   { id: "invite", end: 1, scale: [.5, 1], fade: [.35, 1], offset: [.02, 0], preview: 1 },
 ];
