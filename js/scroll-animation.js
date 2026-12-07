@@ -1,13 +1,17 @@
+const PHOTO = { scale: [.1, 1], fade: [.18, .81], growUntil: .55, offset: [0, 0], preview: .67 };
+
 const TIMELINE = [
-  { id: "welcome", end: .13, scale: [.66, 1], fade: [0, .68], offset: [0, -.025], preview: 0 },
+  { id: "welcome", end: .095, scale: [.66, 1], fade: [0, .68], offset: [0, -.025], preview: 0 },
   {
-    id: "announcement", end: .28, scale: [3.5, .05], fade: [.15, .77],
+    id: "announcement", end: .205, scale: [3.5, .05], fade: [.15, .77],
     offset: [-.04, 0], baseScale: 3.5, preview: .18,
   },
-  { id: "credits", end: .45, scale: [.1, 1], fade: [.19, .73], offset: [.035, 0], preview: .58 },
-  { id: "debora", end: .60, scale: [.1, 1], fade: [.19, .73], offset: [.055, 0], preview: .58 },
-  { id: "lucas", end: .76, scale: [.1, 1], fade: [.19, .73], offset: [.055, 0], preview: .58 },
-  { id: "characters", end: .90, scale: [.18, 1], fade: [.20, .75], offset: [.03, .05], preview: .65 },
+  { id: "credits", end: .33, scale: [.1, 1], fade: [.19, .73], offset: [.035, 0], preview: .58 },
+  { ...PHOTO, id: "debora", end: .45 },
+  { ...PHOTO, id: "lucas", end: .57 },
+  { ...PHOTO, id: "casal", end: .69 },
+  { ...PHOTO, id: "casal-01", end: .81 },
+  { id: "characters", end: .925, scale: [.18, 1], fade: [.20, .75], offset: [.03, .05], preview: .65 },
   { id: "invite", end: 1, scale: [.5, 1], fade: [.35, 1], offset: [.02, 0], preview: 1 },
 ];
 
@@ -44,7 +48,7 @@ export function startScrollAnimation({ stage, timeline, motion, celebration }) {
     const enter = fadeIn === 0 ? 1 : smoothstep(local / fadeIn);
     const leave = fadeOut === 1 ? 1 : 1 - smoothstep((local - fadeOut) / (1 - fadeOut));
     const opacity = reduced ? 1 : enter * leave;
-    const easing = scene.id === "announcement" ? smoothstep(local) : easeOut(local);
+    const easing = scene.id === "announcement" ? smoothstep(local) : easeOut(clamp(local / (scene.growUntil ?? 1)));
     const restingScale = scene.id === "announcement" ? .68 : 1;
     const scale = reduced ? restingScale : lerp(...scene.scale, easing) / (scene.baseScale ?? 1);
     const offset = reduced ? 0 : lerp(...scene.offset, easing);

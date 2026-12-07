@@ -40,7 +40,7 @@
   --layer-controls: 4;
   --control-transition: 160ms ease-out;
   --iris-duration: 620ms;
-  --timeline-height: 680;
+  --timeline-height: 890;
 }
 
 *,
@@ -330,7 +330,7 @@ html[data-enhanced] .opening {
 .portrait-frame {
   width: 72%;
   aspect-ratio: 1;
-  padding: calc(var(--iris-size) * .02) 0 0;
+
   overflow: hidden;
   border: max(1px, var(--iris-size) * .005) solid var(--gold);
   border-radius: 50%;

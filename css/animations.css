@@ -49,7 +49,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   :root {
-    --timeline-height: 300;
+    --timeline-height: 380;
   }
 
   .scroll-cue .icon,
@@ -62,4 +62,13 @@
   [data-stage].is-closing {
     transition: none;
   }
+}
+.couple-photo img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: calc(var(--iris-size) * .72);
+  max-height: calc(var(--iris-size) * .72);
+  border: 2px solid var(--gold);
+  border-radius: var(--space-4);
 }
