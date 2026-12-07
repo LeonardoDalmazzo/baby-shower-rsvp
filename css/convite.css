@@ -17,6 +17,11 @@
   --event-action-hover: #dcc3ef;
   --event-error: #95384d;
   --event-shadow: 0 .75rem 2rem rgb(85 50 93 / 10%);
+  --chapter-space: clamp(3rem, 7vw, 7rem);
+  --chapter-gap: clamp(1.75rem, 4vw, 4rem);
+  --chapter-title: clamp(2.5rem, 5.6vw, 5.25rem);
+  --samba-blue: #123d70;
+  --paper-line: #e2cbac;
   color-scheme: light;
   background: linear-gradient(160deg, var(--event-peach), var(--event-surface) 50%, var(--event-lilac));
   color: var(--event-ink);
@@ -96,12 +101,12 @@
 }
 
 @media (hover: hover) {
-  .invitation-page .invite-button:hover {
+  .invitation-page .invite-button:not(:disabled):hover {
     background: var(--event-action-hover);
   }
 }
 
-.invitation-page .invite-button:active {
+.invitation-page .invite-button:not(:disabled):active {
   background: var(--event-action-hover);
   box-shadow: 0 1px 0 var(--event-control-line), 0 4px 10px rgb(85 50 93 / 14%);
 }
@@ -276,28 +281,53 @@
   text-underline-offset: .25em;
 }
 
-.rsvp-card {
+.content-width {
+  width: min(calc(100% - 2 * var(--event-padding)), var(--event-width));
+  margin-inline: auto;
+}
+
+.chapter-copy { display: grid; align-content: center; justify-items: start; gap: var(--space-4); }
+.chapter-copy > p { max-width: 48ch; }
+.chapter-title {
+  color: var(--midnight);
+  font: 400 var(--chapter-title)/.98 var(--font-display);
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+.time-stamp {
+  display: inline-block;
+  padding: .5em .95em;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-pill);
+  background: var(--event-butter);
+  color: var(--copper);
+  font: 400 1.1rem/1.25 var(--font-display);
+}
+
+.rsvp-section {
+  position: relative;
+  z-index: 1;
   display: grid;
-  gap: var(--space-6);
-  scroll-margin-top: var(--space-4);
-  background: var(--event-lilac);
+  align-items: center;
+  padding-block: var(--chapter-space);
+  border-top: .4rem solid var(--orange-light);
+  background: radial-gradient(ellipse at top left, var(--event-peach), transparent 65%), var(--event-lilac);
+  box-shadow: 0 -1rem 3rem rgb(4 11 28 / 28%);
 }
+.rsvp-layout { display: grid; align-items: center; gap: var(--chapter-gap); }
+.rsvp-copy .chapter-title { color: var(--event-accent); }
+.rsvp-subtitle { font: 400 clamp(1.3rem, 2.25vw, 1.85rem)/1.18 var(--font-display); }
+.deadline-note, .rsvp-form small { color: var(--event-muted); font-size: .875rem; }
 
-.rsvp-copy {
-  display: grid;
-  align-content: start;
-  gap: var(--space-2);
+.rsvp-form, .certainty-dialog {
+  padding: clamp(var(--space-4), 3.5vw, 2.5rem);
+  border: 1px solid var(--paper-line);
+  border-top: .35rem solid var(--gold);
+  border-radius: .5rem .5rem var(--event-radius) var(--event-radius);
+  background: var(--event-surface);
+  box-shadow: 0 .35rem 0 var(--paper-line), var(--event-shadow);
+  color: var(--event-ink);
 }
-
-.rsvp-copy p {
-  color: var(--event-muted);
-}
-
-.rsvp-copy .rsvp-deadline {
-  color: var(--event-accent);
-  font-weight: 700;
-}
-
 .rsvp-form fieldset {
   display: grid;
   gap: var(--space-2);
@@ -306,84 +336,61 @@
   padding: 0;
   border: 0;
 }
-
-.field-label {
-  font-weight: 700;
-}
-
-.rsvp-form input[name="nome"] {
+.field-label { margin-top: var(--space-2); font-weight: 700; }
+.field-label:first-of-type { margin-top: 0; }
+.field-label small { font-weight: 400; }
+.field {
   width: 100%;
   min-height: 3rem;
   padding: var(--space-2) var(--space-3);
   border: 1px solid var(--event-control-line);
   border-radius: .65rem;
-  background: var(--event-surface);
+  background: white;
   color: var(--event-ink);
   font: inherit;
 }
-
+.field::placeholder { color: var(--event-muted); }
+textarea.field { resize: vertical; }
 .certainty-check {
   display: flex;
   align-items: center;
   gap: var(--space-2);
   min-height: var(--target-min);
   color: var(--event-muted);
-  font-size: .9375rem;
   cursor: pointer;
 }
+.certainty-check input { flex: none; width: 1.2rem; height: 1.2rem; margin: 0; accent-color: var(--event-accent); }
+.rsvp-form .invite-button { justify-self: start; transition: transform var(--control-transition); }
+.rsvp-form .invite-button:disabled { cursor: default; }
+.rsvp-form[data-state="sending"] .invite-button { opacity: .75; cursor: wait; }
+.rsvp-form[data-state="success"] .invite-button { background: var(--event-mint); color: #26553d; }
+.rsvp-form[data-state="closed"] .invite-button { background: var(--event-line); color: var(--event-muted); box-shadow: none; }
+.rsvp-status:not(:empty) { margin-top: var(--space-4); color: var(--event-accent); }
+.rsvp-status[data-error] { color: var(--event-error); }
 
-.certainty-check input {
-  flex: none;
-  width: 1.15rem;
-  height: 1.15rem;
-  margin: 0;
-  accent-color: var(--event-accent);
-}
-
-.rsvp-form button {
-  justify-self: start;
-}
-
-.rsvp-form button:disabled {
-  opacity: .65;
-  cursor: wait;
-}
-
-.rsvp-status:not(:empty) {
-  margin-top: var(--space-3);
-  color: var(--event-accent);
-}
-
-.rsvp-status[data-error] {
-  color: var(--event-error);
-}
-
-.invitation-footer {
-  padding: var(--space-3) var(--space-4) var(--space-6);
+.certainty-dialog {
+  position: fixed;
+  inset: 0;
+  width: min(calc(100% - 2rem), 26rem);
+  margin: auto;
   text-align: center;
 }
+.certainty-dialog[open] { animation: dialog-in 180ms ease-out; }
+.certainty-dialog[data-closing] { animation: dialog-out 140ms ease-in forwards; }
+.certainty-dialog::backdrop { background: rgb(4 11 28 / 75%); backdrop-filter: blur(3px); }
+.certainty-dialog h2 { font: 400 2rem/1.05 var(--font-display); color: var(--event-accent); }
+.certainty-dialog p { margin-block: var(--space-4) var(--space-6); }
+@keyframes dialog-in { from { opacity: 0; transform: translateY(.6rem); } }
+@keyframes dialog-out { to { opacity: 0; transform: translateY(.4rem); } }
 
-.rsvp-result {
-  display: grid;
-  place-items: center;
-  min-height: 100vh;
-  padding: var(--space-4);
+.invitation-footer { padding: var(--space-4); background: var(--midnight); text-align: center; }
+.invitation-footer .event-link { color: var(--gold-light); }
+.rsvp-result { display: grid; place-items: center; min-height: 100vh; padding: var(--space-4); }
+.rsvp-result .event-card { display: grid; justify-items: start; gap: var(--space-3); width: min(100%, 32rem); }
+
+@media (min-width: 46rem) {
+  .event-details, .rsvp-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-
-.rsvp-result .event-card {
-  display: grid;
-  justify-items: start;
-  gap: var(--space-3);
-  width: min(100%, 32rem);
-}
-
-@media (min-width: 44rem) {
-  .event-details,
-  .rsvp-card {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .invitation-content {
-    gap: var(--space-6);
-  }
+@media (prefers-reduced-motion: reduce) {
+  .certainty-dialog[open] { animation: none; }
 }

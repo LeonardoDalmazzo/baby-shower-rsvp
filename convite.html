@@ -85,35 +85,51 @@
         </section>
       </div>
 
-      <section id="rsvp" class="event-card rsvp-card" aria-labelledby="rsvp-title">
-        <div class="rsvp-copy">
-          <h2 id="rsvp-title">Confirme sua presença</h2>
-          <p class="rsvp-deadline">Até <time datetime="2027-02-25">25 de fevereiro de 2027</time></p>
-          <p id="rsvp-instructions">Confirme somente se tiver <strong>certeza</strong> de que poderá comparecer. Quem não confirmar até essa data pode desconsiderar o convite.</p>
+      <section id="rsvp" class="rsvp-section" aria-labelledby="rsvp-title">
+        <div class="rsvp-layout content-width">
+          <div class="chapter-copy rsvp-copy">
+            <h2 class="chapter-title" id="rsvp-title">Confirme sua presença</h2>
+            <p class="rsvp-subtitle">Sua presença tornará esse dia ainda mais especial!</p>
+            <p class="time-stamp">Até <time datetime="2027-02-25">25 de fevereiro de 2027</time>.</p>
+            <p id="rsvp-instructions">Estamos preparando tudo com muito carinho para celebrar a chegada do Arthur. Para nos ajudar na organização, confirme sua presença somente se tiver certeza de que poderá comparecer.</p>
+            <p class="deadline-note">Quem não confirmar até essa data pode desconsiderar o convite.</p>
+          </div>
+          <form class="rsvp-form" action="rsvp.php" method="post" aria-describedby="rsvp-instructions"
+                data-rsvp data-closes-at="2027-02-26T00:00:00-03:00">
+            <fieldset data-rsvp-fields>
+              <legend class="sr-only">Dados da confirmação</legend>
+              <label class="field-label" for="rsvp-name">Nome completo</label>
+              <input class="field" id="rsvp-name" name="nome" type="text" autocomplete="name" minlength="2" maxlength="100" required>
+              <label class="field-label" for="rsvp-phone">Telefone com DDD</label>
+              <input class="field" id="rsvp-phone" name="telefone" type="tel" autocomplete="tel-national" inputmode="numeric"
+                     placeholder="(11) 99999-9999" aria-describedby="phone-hint" required>
+              <small id="phone-hint">Pode ser fixo ou celular.</small>
+              <label class="field-label" for="rsvp-message">Mensagem <small>(opcional)</small></label>
+              <textarea class="field" id="rsvp-message" name="mensagem" rows="3" maxlength="1000"
+                        placeholder="Deixe uma mensagem especial para o Arthur e sua família..."></textarea>
+              <div hidden aria-hidden="true">
+                <label for="rsvp-website">Site</label>
+                <input id="rsvp-website" name="website" tabindex="-1" autocomplete="off">
+              </div>
+              <label class="certainty-check">
+                <input type="checkbox" name="certeza" value="sim" required>
+                <span>Tenho certeza de que poderei comparecer ao evento.</span>
+              </label>
+              <button class="invite-button" type="submit">Enviar confirmação</button>
+            </fieldset>
+            <p class="rsvp-status" data-rsvp-status role="status" tabindex="-1"></p>
+          </form>
         </div>
-        <form class="rsvp-form" action="rsvp.php" method="post" aria-describedby="rsvp-instructions"
-              data-rsvp data-closes-at="2027-02-26T00:00:00-03:00">
-          <fieldset data-rsvp-fields>
-            <legend class="sr-only">Dados da confirmação</legend>
-            <label class="field-label" for="rsvp-name">Nome completo</label>
-            <input id="rsvp-name" name="nome" autocomplete="name" minlength="2" maxlength="100" required>
-            <div hidden aria-hidden="true">
-              <label for="rsvp-website">Site</label>
-              <input id="rsvp-website" name="website" tabindex="-1" autocomplete="off">
-            </div>
-            <label class="certainty-check">
-              <input type="checkbox" name="certeza" value="sim" required>
-              <span>Tenho certeza de que poderei comparecer.</span>
-            </label>
-            <button class="invite-button" type="submit">Enviar confirmação</button>
-          </fieldset>
-          <p class="rsvp-status" data-rsvp-status role="status" tabindex="-1"></p>
-        </form>
       </section>
     </div>
   </main>
   <footer class="invitation-footer">
     <a class="event-link" href="index.html">Rever abertura</a>
   </footer>
+  <dialog class="certainty-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-message">
+    <h2 id="dialog-title">Tem certeza de que poderá comparecer?</h2>
+    <p id="dialog-message">Confirme se tem certeza que vai participar do evento para facilitar na organização.</p>
+    <button class="invite-button" type="button" autofocus>Entendi</button>
+  </dialog>
 </body>
 </html>
