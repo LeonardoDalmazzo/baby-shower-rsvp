@@ -4,13 +4,10 @@ function startRibbon() {
   const ribbon = document.querySelector("[data-ribbon]");
   const track = ribbon.querySelector(".ribbon-track");
   const line = track.firstElementChild;
-  const button = document.querySelector("[data-ribbon-control]");
-  let paused = false;
 
   function layout() {
     const running = !reducedMotion.matches;
     ribbon.toggleAttribute("data-running", running);
-    button.hidden = !running;
     // The ribbon is rotated. Its untransformed layout width sets the exact seam.
     const width = parseFloat(getComputedStyle(line).width);
     const count = running && width > 0 ? Math.ceil(ribbon.clientWidth / width) + 1 : 1;
@@ -23,13 +20,6 @@ function startRibbon() {
     ribbon.style.setProperty("--ribbon-step", `-${width}px`);
     ribbon.style.setProperty("--ribbon-duration", `${width / 54}s`);
   }
-
-  button.addEventListener("click", () => {
-    paused = !paused;
-    ribbon.toggleAttribute("data-paused", paused);
-    button.toggleAttribute("data-paused", paused);
-    button.querySelector("[data-ribbon-label]").textContent = paused ? "Retomar faixa" : "Pausar faixa";
-  });
 
   const observer = new ResizeObserver(layout);
   observer.observe(ribbon);

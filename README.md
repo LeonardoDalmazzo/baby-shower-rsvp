@@ -34,7 +34,7 @@ A sequência passa por boas-vindas, apresentação, créditos em arco com a foto
 - **Fotografias**. Os retratos individuais com fundo transparente estão em `deborah-m.webp` e `lucas-g.webp`. As fotos `casal.webp` e `casal-01.webp` mantêm enquadramentos próprios. Todas ficam em `assets/images/`.
 - **Efeitos e transição**. Ajuste `BURST_POSITIONS` em [js/particles.js](js/particles.js) para alterar a posição dos fogos e o ponto da cena em que aparecem. [css/animations.css](css/animations.css) reúne a seta, a pulsação e o fechamento de íris. O destino está nos links de [index.html](index.html).
 
-A preferência de movimento reduzido mantém as oito cenas com cortes diretos, encurta a rolagem para 346 unidades de viewport e abre o convite imediatamente. Sem JavaScript, o link **Pular abertura** dá acesso ao convite, e o PHP exibe o resultado do formulário em uma página de retorno.
+A preferência de movimento reduzido mantém as oito cenas com cortes diretos, encurta a rolagem para 346 unidades de viewport e abre o convite imediatamente. Sem JavaScript, o link **Ver convite** dá acesso ao convite, e o PHP exibe o resultado do formulário em uma página de retorno.
 
 ## Recursos visuais
 

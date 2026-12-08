@@ -19,7 +19,7 @@ function enableIrisNavigation() {
     if (event.target === stage && event.propertyName === "clip-path") navigate();
   });
 
-  for (const link of stage.querySelectorAll("[data-invitation]")) {
+  for (const link of document.querySelectorAll("[data-invitation]")) {
     link.addEventListener("click", (event) => {
       if (motion.matches || event.button !== 0 ||
           event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
