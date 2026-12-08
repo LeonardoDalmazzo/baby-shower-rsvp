@@ -1,8 +1,8 @@
 <?php
 declare(strict_types=1);
 
-const RSVP_TO = '';   // E-mail que receberá as confirmações.
-const RSVP_FROM = ''; // Caixa de e-mail do domínio hospedado.
+require_once __DIR__ . '/lista-rsvp.php';
+
 const RSVP_CLOSES_AT = '2027-02-26 00:00:00';
 
 function respondToRsvp(int $status, string $message): void
@@ -69,25 +69,31 @@ if (($_POST['certeza'] ?? '') !== 'sim') {
     respondToRsvp(422, 'Marque a opção de certeza para confirmar sua presença.');
 }
 
-$recipient = getenv('RSVP_TO') ?: RSVP_TO;
-$sender = getenv('RSVP_FROM') ?: RSVP_FROM;
-if (!filter_var($recipient, FILTER_VALIDATE_EMAIL) || !filter_var($sender, FILTER_VALIDATE_EMAIL)) {
-    error_log('RSVP: configure endereços válidos de remetente e destinatário.');
-    respondToRsvp(503, 'O envio está indisponível no momento. Tente novamente mais tarde.');
+$phoneField = $_POST['telefone'] ?? '';
+$phone = is_string($phoneField) ? trim($phoneField) : '';
+if (strlen($phone) > 30 || !preg_match('/\A(?:\+?55[ -]?)?(?:\(([1-9]{2})\)|([1-9]{2}))\s?([2-5][0-9]{3}|9[0-9]{4})-?([0-9]{4})\z/', $phone, $parts)) {
+    respondToRsvp(422, 'Informe um telefone fixo ou celular válido com DDD.');
+}
+$areaCode = $parts[1] !== '' ? $parts[1] : $parts[2];
+$phone = "({$areaCode}) {$parts[3]}-{$parts[4]}";
+
+$noteField = $_POST['mensagem'] ?? '';
+if (!is_string($noteField) || strlen($noteField) > 5000) {
+    respondToRsvp(422, 'Use até 1000 caracteres na mensagem.');
+}
+$note = str_replace(["\r\n", "\r"], "\n", $noteField);
+if (!preg_match('/\A.{0,1000}\z/us', $note) || preg_match('/\p{Cc}/u', str_replace(["\n", "\t"], '', $note))) {
+    respondToRsvp(422, 'Use até 1000 caracteres de texto na mensagem.');
 }
 
-$subject = 'RSVP - Cha de bebe do Arthur';
-$message = "Nova confirmação de presença\r\n\r\nNome: {$name}\r\nEvento: 07/03/2027 às 13h\r\n";
-$headers = [
-    'From' => "Convite do Arthur <{$sender}>",
-    'MIME-Version' => '1.0',
-    'Content-Type' => 'text/plain; charset=UTF-8',
-    'Content-Transfer-Encoding' => 'quoted-printable',
-];
-
-if (!function_exists('mail') || !@mail($recipient, $subject, quoted_printable_encode($message), $headers)) {
-    error_log('RSVP: o servidor não aceitou a mensagem.');
-    respondToRsvp(503, 'Não foi possível enviar sua confirmação agora. Tente novamente mais tarde.');
+try {
+    $db = openGuestList();
+    $insert = $db->prepare('INSERT INTO confirmacoes (nome, telefone, mensagem, certeza, confirmado_em)
+        VALUES (?, ?, ?, 1, ?) ON CONFLICT (nome, telefone) DO NOTHING');
+    $insert->execute([$name, $phone, trim($note), (new DateTimeImmutable('now', $timeZone))->format(DATE_ATOM)]);
+} catch (Throwable $error) {
+    error_log('RSVP: falha ao gravar a lista privada (' . get_class($error) . ').');
+    respondToRsvp(503, 'Não foi possível registrar sua presença agora. Tente novamente mais tarde.');
 }
 
-respondToRsvp(200, 'Sua confirmação foi enviada. Até o chá de bebê do Arthur!');
+respondToRsvp(200, 'Sua presença foi confirmada. Até o chá de bebê do Arthur!');

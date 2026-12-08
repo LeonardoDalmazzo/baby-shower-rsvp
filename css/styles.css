@@ -40,7 +40,7 @@
   --layer-controls: 4;
   --control-transition: 160ms ease-out;
   --iris-duration: 620ms;
-  --timeline-height: 600;
+  --timeline-height: 795;
 }
 
 *,
@@ -294,20 +294,43 @@ html[data-enhanced] .opening {
 }
 
 .scene--credits {
+  position: absolute;
+  z-index: var(--layer-scenes);
   display: grid;
-  gap: calc(var(--iris-size) * .026);
+  justify-items: center;
+  width: calc(var(--iris-size) * .94);
+}
+
+.credits-title {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.credits-title .curved-type {
+  stroke-width: 2.5px;
 }
 
 .credits-intro {
-  color: var(--gold-light);
-  font: 400 calc(var(--iris-size) * .063)/1.2 var(--font-display);
+  fill: var(--gold-light);
+  font-size: 21px;
 }
 
-.credits-names {
-  color: var(--cream);
-  font-size: calc(var(--iris-size) * .106);
-  line-height: 1.03;
-  text-shadow: 0 .07em .12em var(--ink);
+.credits-name {
+  fill: var(--cream);
+  font-size: 30px;
+}
+
+.scene--credits img {
+  display: block;
+  width: auto;
+  height: calc(var(--iris-size) * .69);
+}
+
+.portrait,
+.couple-photo {
+  position: absolute;
+  z-index: var(--layer-scenes);
 }
 
 .portrait {
@@ -327,24 +350,36 @@ html[data-enhanced] .opening {
   filter: drop-shadow(0 3px 0 var(--ink));
 }
 
-.portrait-frame {
-  width: 72%;
-  aspect-ratio: 1;
-  padding: calc(var(--iris-size) * .02) 0 0;
-  overflow: hidden;
-  border: max(1px, var(--iris-size) * .005) solid var(--gold);
-  border-radius: 50%;
-  background: radial-gradient(circle at 46% 35%, var(--gold-light), var(--orange-light) 48%, var(--orange-burnt) 100%);
-  box-shadow: 0 0 0 3px var(--copper), 0 0 0 4px var(--cream-line), 0 8px 24px rgb(4 11 28 / 65%);
-}
-
 .portrait-photo {
   display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(var(--iris-size) * .94);
+}
+
+.couple-photo img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: var(--iris-size);
+  max-height: var(--iris-size);
+}
+
+.scene--characters {
+  position: absolute;
+  z-index: var(--layer-scenes);
+  width: min(98vw, calc(var(--iris-size) * 1.2));
+  filter: drop-shadow(0 .45rem .8rem rgb(4 11 28 / 65%));
+}
+
+.scene--characters img {
+  display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  filter: drop-shadow(0 2px 2px rgb(100 34 13 / 56%));
+  height: auto;
+  border-radius: 0 0 48% 48% / 0 0 26% 26%;
+  -webkit-mask: url("../assets/images/homeinvite-mask.svg") center / 100% 100% no-repeat;
+  mask: url("../assets/images/homeinvite-mask.svg") center / 100% 100% no-repeat;
 }
 
 .stage-header {
@@ -428,6 +463,7 @@ html[data-enhanced] .opening {
   position: absolute;
   inset: auto auto max(var(--frame-gap), env(safe-area-inset-bottom));
   z-index: var(--layer-controls);
+  max-width: calc(100% - 2 * var(--space-2));
   padding-inline: var(--space-2);
 }
 
@@ -437,10 +473,16 @@ html[data-enhanced] .opening {
   list-style: none;
 }
 
+.timeline li {
+  flex: 0 1 var(--target-min);
+  min-width: 0;
+}
+
 .timeline button {
   display: grid;
   place-items: center;
   width: var(--target-min);
+  max-width: 100%;
   height: var(--target-min);
   padding: 0;
   border: 0;

@@ -5,14 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="Chá de bebê do Arthur em 7 de março de 2027, às 13h, em Pirituba. Confira o endereço e confirme sua presença até 25 de fevereiro.">
   <meta name="theme-color" content="#08152E">
+  <link rel="icon" href="assets/images/emblema-corinthiano.svg" type="image/svg+xml">
   <title>Convite | Chá de bebê do Arthur</title>
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/convite.css">
   <script type="module" src="js/convite.js"></script>
+  <script type="module" src="js/music.js"></script>
 </head>
 <body class="invitation-page">
   <main>
-    <header class="stage invitation-hero">
+    <header id="topo" class="stage invitation-hero" tabindex="-1">
       <div class="stage-art" aria-hidden="true">
         <div class="rings"></div>
         <div class="iris-core"></div>
@@ -23,8 +25,8 @@
         Domingo, 7 de março de 2027, às 13h, no horário de Brasília.
       </time>
       <div class="hero-art">
-        <img src="assets/images/homeinvite.jpg" width="2400" height="1792"
-             alt="Personagens do Looney Tunes reunidos, com alguns avançando sobre os anéis."
+        <img src="assets/images/homeinvitebabys.jpg" width="2400" height="1792"
+             alt="Personagens de Baby Looney Tunes reunidos com a Vovó no centro dos anéis."
              fetchpriority="high">
       </div>
       <svg class="hero-lettering" viewBox="0 0 640 640" aria-hidden="true" focusable="false">
@@ -53,57 +55,148 @@
           </dl>
           <p data-event-started hidden>Chegou o dia do chá de bebê do Arthur!</p>
         </div>
-        <a class="invite-button" href="#rsvp">
-          Confirmar presença <span class="icon icon--down" aria-hidden="true"></span>
-        </a>
+        <div class="countdown-actions">
+          <a class="invite-button" href="#rsvp">
+            Confirmar presença <span class="icon icon--down" aria-hidden="true"></span>
+          </a>
+          <button class="music-toggle" type="button" data-music-toggle hidden>
+            <span class="icon icon--music" aria-hidden="true"></span>
+            <span data-music-label>Ativar música</span>
+          </button>
+        </div>
+        <audio preload="none" loop data-background-music src="assets/audio/looney-tunes-theme.mp3"></audio>
+        <p class="music-status" data-music-status role="status"></p>
+      </section>
+    </div>
+
+    <section class="venue" aria-labelledby="venue-title">
+      <div class="ribbon-frame">
+        <div class="ribbon" data-ribbon>
+          <div class="ribbon-track">
+            <p class="ribbon-line">
+              <span>Rua Manoel Barbosa, nº 235/239, Pirituba, São Paulo – SP</span>
+              <span>Domingo, 07 de março de 2027</span>
+              <span>A partir das 13h</span>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="venue-stop content-width">
+        <div class="venue-location">
+          <span class="icon icon--venue" aria-hidden="true"></span>
+          <div>
+            <h2 id="venue-title">Salão de Festas Bicudo's</h2>
+            <a class="event-link" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=Sal%C3%A3o%20de%20Festas%20Bicudo%27s%2C%20Rua%20Manoel%20Barbosa%2C%20235%2F239%2C%20Pirituba%2C%20S%C3%A3o%20Paulo%2C%20SP">Abrir no Google Maps<span class="sr-only"> (abre em nova guia)</span> <span class="icon icon--right" aria-hidden="true"></span></a>
+          </div>
+        </div>
+        <button class="motion-control" type="button" data-ribbon-control hidden>
+          <span class="icon" aria-hidden="true"></span><span data-ribbon-label>Pausar faixa</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="feast content-width" aria-labelledby="feast-title">
+      <div class="chapter-copy">
+        <p class="chapter-label">O sabor da festa</p>
+        <h2 class="chapter-title" id="feast-title">Uma feijoada para reunir a turma!</h2>
+        <p>Nada melhor do que reunir pessoas especiais para celebrar a chegada do Arthur com uma deliciosa feijoada. Venha compartilhar esse momento com a gente!</p>
+        <p class="time-stamp">Feijoada a partir das 13h.</p>
+      </div>
+      <div class="feast-art">
+        <img src="assets/images/baby-looney-tunes-feijoada.webp" width="1440" height="810"
+             alt="Vovó serve feijoada para a turma dos Baby Looney Tunes em uma mesa no quintal." loading="lazy" decoding="async">
+      </div>
+    </section>
+
+    <aside class="drinks-band" aria-labelledby="drinks-title">
+      <div class="content-width">
+        <p><strong id="drinks-title">Bebidas alcoólicas:</strong> se você tem 18 anos ou mais e pretende beber, traga sua própria bebida.</p>
+        <small>Se beber, não dirija. Peça um carro de aplicativo.</small>
+      </div>
+    </aside>
+
+    <div class="final-chapters" data-chapters>
+      <section class="samba" aria-labelledby="samba-title">
+        <div class="samba-rings" aria-hidden="true"></div>
+        <div class="samba-stage content-width">
+          <div class="chapter-copy">
+            <p class="chapter-label">A festa continua</p>
+            <h2 class="chapter-title" id="samba-title">Agora é hora do samba!</h2>
+            <p class="samba-act">Movimento Samba Livre</p>
+            <a class="samba-instagram" href="https://www.instagram.com/movimentosambalivre/" target="_blank" rel="noopener noreferrer">
+              <span class="icon" aria-hidden="true"></span><span>@movimentosambalivre</span><span class="sr-only"> no Instagram (abre em nova guia)</span>
+            </a>
+            <p>Das mesas para a roda: venha celebrar a chegada do Arthur ao som de samba ao vivo!</p>
+            <p class="time-stamp"><span class="icon icon--music" aria-hidden="true"></span> Das 17h às 20h.</p>
+          </div>
+          <div class="samba-sleeve" aria-hidden="true">
+            <svg viewBox="0 0 360 360" focusable="false">
+              <rect width="360" height="360" rx="5" fill="#14382f"/>
+              <g fill="none" stroke="#50866a" stroke-width="1.5">
+                <circle cx="107" cy="103" r="161"/><circle cx="107" cy="103" r="155"/>
+                <circle cx="107" cy="103" r="148"/><circle cx="107" cy="103" r="140"/>
+              </g>
+              <circle cx="107" cy="103" r="120" fill="#39664e"/>
+              <g fill="#ff8676" font-family="Arial, sans-serif" font-size="60" font-weight="900">
+                <text x="67" y="72">M</text><text x="133" y="128">S</text><text x="105" y="181">L</text>
+              </g>
+              <path d="M129 51h33 M30 107h92 M54 161h41" fill="none" stroke="#ff8676" stroke-width="9"/>
+              <g fill="#ffd166" font-family="Arial, sans-serif" font-size="31" font-weight="900">
+                <text x="121" y="216" textLength="153" lengthAdjust="spacingAndGlyphs">MOVIMEN</text>
+                <text x="284" y="252">TO</text><text x="186" y="288">SAMBA</text><text x="244" y="324">LIVRE</text>
+              </g>
+              <path d="M284 204h49 M121 240h153 M121 276h55 M304 276h29 M121 312h113" stroke="#ffd166" stroke-width="5"/>
+            </svg>
+          </div>
+        </div>
       </section>
 
-      <div class="event-details">
-        <section class="event-card detail-card" aria-labelledby="venue-title">
-          <span class="icon detail-icon detail-icon--venue" aria-hidden="true"></span>
-          <h2 id="venue-title">Onde será</h2>
-          <p class="detail-name">Salão de Festas Bicudo's</p>
-          <p>Rua Manoel Barbosa, nº 235/239<br>Pirituba, São Paulo – SP</p>
-          <a class="event-link" href="https://www.google.com/maps/search/?api=1&amp;query=Sal%C3%A3o%20de%20Festas%20Bicudo%27s%2C%20Rua%20Manoel%20Barbosa%2C%20235%2F239%2C%20Pirituba%2C%20S%C3%A3o%20Paulo%2C%20SP">
-            Abrir no mapa <span class="icon icon--right" aria-hidden="true"></span>
-          </a>
-        </section>
-        <section class="event-card detail-card" aria-labelledby="program-title">
-          <span class="icon detail-icon detail-icon--music" aria-hidden="true"></span>
-          <h2 id="program-title">Programação</h2>
-          <p class="detail-name">Feijoada e show de samba ao vivo</p>
-        </section>
-      </div>
-
-      <section id="rsvp" class="event-card rsvp-card" aria-labelledby="rsvp-title">
-        <div class="rsvp-copy">
-          <h2 id="rsvp-title">Confirme sua presença</h2>
-          <p class="rsvp-deadline">Até <time datetime="2027-02-25">25 de fevereiro de 2027</time></p>
-          <p id="rsvp-instructions">Confirme somente se tiver <strong>certeza</strong> de que poderá comparecer. Quem não confirmar até essa data pode desconsiderar o convite.</p>
+      <section id="rsvp" class="rsvp-section" aria-labelledby="rsvp-title">
+        <div class="rsvp-layout content-width">
+          <div class="chapter-copy rsvp-copy">
+            <h2 class="chapter-title" id="rsvp-title">Confirme sua presença</h2>
+            <p class="rsvp-subtitle">Sua presença tornará esse dia ainda mais especial!</p>
+            <p class="time-stamp">Até <time datetime="2027-02-25">25 de fevereiro de 2027</time>.</p>
+            <p id="rsvp-instructions">Estamos preparando tudo com muito carinho para celebrar a chegada do Arthur. Para nos ajudar na organização, confirme sua presença somente se tiver certeza de que poderá comparecer.</p>
+            <p class="deadline-note">Quem não confirmar até essa data pode desconsiderar o convite.</p>
+          </div>
+          <form class="rsvp-form" action="rsvp.php" method="post" aria-describedby="rsvp-instructions"
+                data-rsvp data-closes-at="2027-02-26T00:00:00-03:00">
+            <fieldset data-rsvp-fields>
+              <legend class="sr-only">Dados da confirmação</legend>
+              <label class="field-label" for="rsvp-name">Nome completo</label>
+              <input class="field" id="rsvp-name" name="nome" type="text" autocomplete="name" minlength="2" maxlength="100" required>
+              <label class="field-label" for="rsvp-phone">Telefone com DDD</label>
+              <input class="field" id="rsvp-phone" name="telefone" type="tel" autocomplete="tel-national" inputmode="numeric"
+                     placeholder="(11) 99999-9999" aria-describedby="phone-hint" required>
+              <small id="phone-hint">Pode ser fixo ou celular.</small>
+              <label class="field-label" for="rsvp-message">Mensagem <small>(opcional)</small></label>
+              <textarea class="field" id="rsvp-message" name="mensagem" rows="3" maxlength="1000"
+                        placeholder="Deixe uma mensagem especial para o Arthur e sua família..."></textarea>
+              <div hidden aria-hidden="true">
+                <label for="rsvp-website">Site</label>
+                <input id="rsvp-website" name="website" tabindex="-1" autocomplete="off">
+              </div>
+              <label class="certainty-check">
+                <input type="checkbox" name="certeza" value="sim" required>
+                <span>Tenho certeza de que poderei comparecer ao evento.</span>
+              </label>
+              <button class="invite-button" type="submit">Enviar confirmação</button>
+            </fieldset>
+            <p class="rsvp-status" data-rsvp-status role="status" tabindex="-1"></p>
+          </form>
         </div>
-        <form class="rsvp-form" action="rsvp.php" method="post" aria-describedby="rsvp-instructions"
-              data-rsvp data-closes-at="2027-02-26T00:00:00-03:00">
-          <fieldset data-rsvp-fields>
-            <legend class="sr-only">Dados da confirmação</legend>
-            <label class="field-label" for="rsvp-name">Nome completo</label>
-            <input id="rsvp-name" name="nome" autocomplete="name" minlength="2" maxlength="100" required>
-            <div hidden aria-hidden="true">
-              <label for="rsvp-website">Site</label>
-              <input id="rsvp-website" name="website" tabindex="-1" autocomplete="off">
-            </div>
-            <label class="certainty-check">
-              <input type="checkbox" name="certeza" value="sim" required>
-              <span>Tenho certeza de que poderei comparecer.</span>
-            </label>
-            <button class="invite-button" type="submit">Enviar confirmação</button>
-          </fieldset>
-          <p class="rsvp-status" data-rsvp-status role="status" tabindex="-1"></p>
-        </form>
       </section>
     </div>
   </main>
   <footer class="invitation-footer">
     <a class="event-link" href="index.html">Rever abertura</a>
+    <a class="event-link" href="#topo">Voltar para o topo</a>
   </footer>
+  <dialog class="certainty-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-message">
+    <h2 id="dialog-title">Tem certeza de que poderá comparecer?</h2>
+    <p id="dialog-message">Confirme se tem certeza que vai participar do evento para facilitar na organização.</p>
+    <button class="invite-button" type="button" autofocus>Entendi</button>
+  </dialog>
 </body>
 </html>

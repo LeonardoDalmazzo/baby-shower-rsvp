@@ -1,0 +1,52 @@
+.manager {
+  --sheet: var(--event-surface);
+  --panel-gap: clamp(1rem, 3vw, 2rem);
+  min-height: 100vh;
+  background: linear-gradient(155deg, var(--event-butter), var(--event-peach) 46%, var(--event-lilac));
+}
+.board { width: min(100% - 2rem, 64rem); margin: auto; padding-block: var(--panel-gap) 4rem; }
+.mast {
+  padding: clamp(1.4rem, 5vw, 4rem);
+  border-radius: var(--event-radius);
+  border-bottom: .4rem solid var(--orange-light);
+  background: repeating-radial-gradient(circle at 110% -40%, transparent 0 2rem, #ffffff0f 2.1rem 2.8rem, transparent 3rem 4rem), var(--midnight);
+  color: var(--cream); box-shadow: var(--event-shadow);
+}
+.mast p { color: var(--gold); font-weight: 700; }
+.mast h1 { margin-block: .25em; font: 400 clamp(2.4rem, 8vw, 4.8rem)/1 var(--font-display); }
+.folders { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: var(--panel-gap); }
+.folders a, .note button {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  min-height: var(--target-min); padding: .5rem .9rem; border-radius: var(--radius-pill);
+  border: 1px solid var(--event-control-line); background: var(--sheet); color: var(--event-accent);
+  font: 700 .95rem/1.2 var(--font-body); text-decoration: none; cursor: pointer;
+}
+.folders a[aria-current] { background: var(--event-accent); color: white; }
+.folders b { padding: .15rem .45rem; border-radius: var(--radius-pill); background: var(--event-butter); color: var(--midnight); }
+.notes { display: grid; align-items: start; gap: var(--panel-gap); }
+.note {
+  --wash: var(--event-butter); --stripe: var(--orange-light); --angle: -2deg; --shift: -.45rem;
+  min-width: 0; padding: clamp(1rem, 3vw, 1.7rem);
+  border: 1px solid var(--event-line); border-top: .38rem solid var(--stripe);
+  border-radius: .55rem .55rem var(--event-radius) var(--event-radius);
+  background: linear-gradient(155deg, var(--wash), var(--sheet) 75%);
+  box-shadow: var(--event-shadow); overflow-wrap: anywhere;
+}
+.note:nth-child(3n+2) { --wash: var(--event-blue); --stripe: #82b8d7; --angle: 2deg; --shift: .45rem; }
+.note:nth-child(3n) { --wash: var(--event-mint); --stripe: #83bfa9; --angle: -1deg; --shift: .35rem; }
+.note h2 { font: 400 clamp(1.45rem, 4vw, 2rem)/1.1 var(--font-display); color: var(--midnight); }
+.phone, .note small { color: var(--event-muted); }
+.message { margin-top: 1rem; padding-inline-start: 1rem; border-left: .2rem solid var(--stripe); white-space: pre-wrap; }
+.note footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; margin-top: 1.3rem; padding-top: .8rem; border-top: 1px solid var(--event-line); }
+.notice, .empty { padding: 1rem; margin-bottom: 1rem; background: var(--sheet); border-radius: .75rem; }
+.notice { background: var(--event-mint); }
+@media (min-width: 44rem) { .notes { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (hover: hover) {
+  .note:hover { box-shadow: 0 .85rem 2rem rgb(85 50 93 / 18%); border-color: var(--stripe); }
+  .note button:hover { background: var(--event-lilac); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .note { transition: box-shadow .2s, border-color .2s; }
+  .note.arriving:not(:focus-within) { animation: arrive .45s ease-out backwards; }
+  @keyframes arrive { from { opacity: .4; transform: translate(var(--shift), .9rem) rotate(var(--angle)); } }
+}
