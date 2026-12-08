@@ -32,12 +32,47 @@ function actionToken(string $key, string $action, int $id, int $expires): string
     return hash_hmac('sha256', implode("\n", [$_SERVER['REMOTE_USER'], $action, $id, $expires]), $key);
 }
 
+function ensureArchiveSchema(PDO $db): void
+{
+    $columns = 'PRAGMA table_info(arquivo)';
+    if (in_array('apagada', $db->query($columns)->fetchAll(PDO::FETCH_COLUMN, 1), true)) {
+        return;
+    }
+
+    $db->exec('BEGIN IMMEDIATE');
+    try {
+        $db->exec('CREATE TABLE IF NOT EXISTS arquivo (confirmacao_id INTEGER PRIMARY KEY)');
+        // Outra requisição pode ter concluído a migração enquanto aguardávamos o bloqueio.
+        if (!in_array('apagada', $db->query($columns)->fetchAll(PDO::FETCH_COLUMN, 1), true)) {
+            $db->exec('ALTER TABLE arquivo ADD COLUMN apagada INTEGER NOT NULL DEFAULT 0 CHECK (apagada IN (0, 1))');
+        }
+        $db->exec('COMMIT');
+    } catch (Throwable $error) {
+        $db->exec('ROLLBACK');
+        throw $error;
+    }
+}
+
+function renderActionForm(string $action, string $label, array $guest, string $list, string $key, int $expires): void
+{
+    $id = (int)$guest['id'];
+    ?>
+    <form method="post" action="?lista=<?= $list ?>">
+      <input type="hidden" name="id" value="<?= $id ?>">
+      <input type="hidden" name="validade" value="<?= $expires ?>">
+      <input type="hidden" name="token" value="<?= actionToken($key, $action, $id, $expires) ?>">
+      <button name="acao" value="<?= $action ?>"><?= $label ?><span class="sr-only"> de <?= escaped($guest['nome']) ?></span></button>
+    </form>
+    <?php
+}
+
 $archived = ($_GET['lista'] ?? '') === 'arquivadas';
 $list = $archived ? 'arquivadas' : 'ativas';
 $notices = [
     'atualizada' => 'A lista já está atualizada.',
     'arquivada' => 'Confirmação arquivada.',
     'restaurada' => 'Confirmação restaurada.',
+    'apagada' => 'Confirmação apagada do painel.',
     'revisar' => 'A confirmação não foi alterada. O formulário foi atualizado. Tente novamente.',
 ];
 $noticeCode = $_GET['aviso'] ?? '';
@@ -45,33 +80,36 @@ $notice = is_string($noticeCode) ? ($notices[$noticeCode] ?? '') : '';
 
 try {
     $db = openGuestList();
-    $db->exec('CREATE TABLE IF NOT EXISTS arquivo (confirmacao_id INTEGER PRIMARY KEY)');
+    ensureArchiveSchema($db);
     $key = organizerSigningKey($db);
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $id = filter_var($_POST['id'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
         $action = $_POST['acao'] ?? '';
         $expires = filter_var($_POST['validade'] ?? null, FILTER_VALIDATE_INT);
         $token = $_POST['token'] ?? null;
-        if (!$id || !in_array($action, ['arquivar', 'restaurar'], true) || !$expires || $expires <= time()
+        $actions = [
+            'arquivar' => ['INSERT OR IGNORE INTO arquivo (confirmacao_id) SELECT id FROM confirmacoes WHERE id = ?', 'arquivada'],
+            'restaurar' => ['DELETE FROM arquivo WHERE confirmacao_id = ? AND apagada = 0', 'restaurada'],
+            'apagar' => ['INSERT INTO arquivo (confirmacao_id, apagada) SELECT id, 1 FROM confirmacoes WHERE id = ?
+                ON CONFLICT (confirmacao_id) DO UPDATE SET apagada = 1 WHERE arquivo.apagada = 0', 'apagada'],
+        ];
+        if (!$id || !is_string($action) || !isset($actions[$action]) || !$expires || $expires <= time()
             || !is_string($token) || !hash_equals(actionToken($key, $action, $id, $expires), $token)) {
             header('Location: ?lista=' . $list . '&aviso=revisar', true, 303);
             exit;
         }
-        $restore = $action === 'restaurar';
-        $sql = $restore ? 'DELETE FROM arquivo WHERE confirmacao_id = ?'
-            : 'INSERT OR IGNORE INTO arquivo SELECT id FROM confirmacoes WHERE id = ?';
+        [$sql, $success] = $actions[$action];
         $change = $db->prepare($sql);
         $change->execute([$id]);
-        $result = $change->rowCount() === 0 ? 'atualizada' : ($restore ? 'restaurada' : 'arquivada');
+        $result = $change->rowCount() === 0 ? 'atualizada' : $success;
         header('Location: ?lista=' . $list . '&aviso=' . $result, true, 303);
         exit;
     }
 
     $db->beginTransaction();
-    $counts = $db->query('SELECT COUNT(*) AS total, COUNT(a.confirmacao_id) AS arquivadas
-        FROM confirmacoes c LEFT JOIN arquivo a ON c.id = a.confirmacao_id')->fetch(PDO::FETCH_ASSOC);
-    $query = 'SELECT c.* FROM confirmacoes c LEFT JOIN arquivo a ON c.id = a.confirmacao_id
-        WHERE a.confirmacao_id IS ' . ($archived ? 'NOT NULL' : 'NULL') . ' ORDER BY c.id DESC';
+    $visible = ' FROM confirmacoes c LEFT JOIN arquivo a ON c.id = a.confirmacao_id WHERE COALESCE(a.apagada, 0) = 0';
+    $counts = $db->query('SELECT COUNT(*) AS total, COUNT(a.confirmacao_id) AS arquivadas' . $visible)->fetch(PDO::FETCH_ASSOC);
+    $query = 'SELECT c.*' . $visible . ' AND a.confirmacao_id IS ' . ($archived ? 'NOT NULL' : 'NULL') . ' ORDER BY c.id DESC';
     $guests = $db->query($query)->fetchAll(PDO::FETCH_ASSOC);
     $db->commit();
     $formAction = $archived ? 'restaurar' : 'arquivar';
@@ -115,12 +153,14 @@ try {
         <?php if ($guest['mensagem'] !== ''): ?><p class="message"><?= escaped($guest['mensagem']) ?></p><?php endif; ?>
         <footer>
           <small>Confirmado em<br><time datetime="<?= escaped($guest['confirmado_em']) ?>"><?= escaped((new DateTimeImmutable($guest['confirmado_em']))->format('d/m/Y · H:i')) ?></time></small>
-          <form method="post" action="?lista=<?= $list ?>">
-            <input type="hidden" name="id" value="<?= (int)$guest['id'] ?>">
-            <input type="hidden" name="validade" value="<?= $formExpires ?>">
-            <input type="hidden" name="token" value="<?= actionToken($key, $formAction, (int)$guest['id'], $formExpires) ?>">
-            <button name="acao" value="<?= $formAction ?>"><?= $archived ? 'Desarquivar' : 'Arquivar' ?><span class="sr-only"> confirmação de <?= escaped($guest['nome']) ?></span></button>
-          </form>
+          <div class="note-actions">
+            <?php renderActionForm($formAction, $archived ? 'Desarquivar' : 'Arquivar', $guest, $list, $key, $formExpires); ?>
+            <details class="delete-choice">
+              <summary>Apagar<span class="sr-only"> confirmação de <?= escaped($guest['nome']) ?></span></summary>
+              <p>A confirmação sairá das duas listas e da contagem do painel.</p>
+              <?php renderActionForm('apagar', 'Confirmar exclusão', $guest, $list, $key, $formExpires); ?>
+            </details>
+          </div>
         </footer>
       </article>
     <?php endforeach; ?>

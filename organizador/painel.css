@@ -15,7 +15,7 @@
 .mast p { color: var(--gold); font-weight: 700; }
 .mast h1 { margin-block: .25em; font: 400 clamp(2.4rem, 8vw, 4.8rem)/1 var(--font-display); }
 .folders { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: var(--panel-gap); }
-.folders a, .note button {
+.folders a, .note button, .delete-choice summary {
   display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
   min-height: var(--target-min); padding: .5rem .9rem; border-radius: var(--radius-pill);
   border: 1px solid var(--event-control-line); background: var(--sheet); color: var(--event-accent);
@@ -38,12 +38,15 @@
 .phone, .note small { color: var(--event-muted); }
 .message { margin-top: 1rem; padding-inline-start: 1rem; border-left: .2rem solid var(--stripe); white-space: pre-wrap; }
 .note footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; margin-top: 1.3rem; padding-top: .8rem; border-top: 1px solid var(--event-line); }
+.note-actions { display: flex; flex-wrap: wrap; align-items: start; gap: var(--space-2); max-width: 100%; }
+.delete-choice summary, .delete-choice button { color: var(--event-error); }
+.delete-choice p { margin-block: var(--space-2); }
 .notice, .empty { padding: 1rem; margin-bottom: 1rem; background: var(--sheet); border-radius: .75rem; }
 .notice { background: var(--event-mint); }
 @media (min-width: 44rem) { .notes { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 @media (hover: hover) {
   .note:hover { box-shadow: 0 .85rem 2rem rgb(85 50 93 / 18%); border-color: var(--stripe); }
-  .note button:hover { background: var(--event-lilac); }
+  .note button:hover, .delete-choice summary:hover { background: var(--event-lilac); }
 }
 @media (prefers-reduced-motion: no-preference) {
   .note { transition: box-shadow .2s, border-color .2s; }
