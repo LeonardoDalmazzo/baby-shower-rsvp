@@ -20,7 +20,7 @@
   --chapter-space: clamp(3rem, 7vw, 7rem);
   --chapter-gap: clamp(1.75rem, 4vw, 4rem);
   --chapter-title: clamp(2.5rem, 5.6vw, 5.25rem);
-  --samba-blue: #123d70;
+  --samba-green: #254d40;
   --paper-line: #e2cbac;
   color-scheme: light;
   background: linear-gradient(160deg, var(--event-peach), var(--event-surface) 50%, var(--event-lilac));
@@ -387,6 +387,28 @@
   border-radius: 5% 12% 6% 10% / 13% 20% 12% 18%;
 }
 
+.drinks-band {
+  --drinks-slope: clamp(1.5rem, 7vw, 8rem);
+  padding-block: calc(var(--drinks-slope) + var(--space-6));
+  color: var(--midnight);
+  background: linear-gradient(110deg, var(--gold-light), var(--orange-light));
+  clip-path: polygon(0 var(--drinks-slope), 100% 0, 100% calc(100% - var(--drinks-slope)), 0 100%);
+}
+.drinks-band p { max-width: 56ch; }
+.drinks-band strong { display: block; margin-bottom: var(--space-2); font: 400 1.7rem/1.15 var(--font-display); }
+.drinks-band small { display: block; margin-top: var(--space-3); color: var(--copper); }
+.samba-instagram {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--target-min);
+  color: var(--cream);
+  font-weight: 700;
+  text-underline-offset: .24em;
+}
+.samba-instagram .icon { --icon-source: url("../assets/icons/instagram.svg"); width: 1.25rem; height: 1.25rem; }
+.samba-instagram:hover { color: var(--gold); }
+.invitation-page .samba-instagram:focus-visible { outline-color: var(--gold); }
 .final-chapters { isolation: isolate; background: var(--midnight); }
 .samba {
   position: relative;
@@ -396,7 +418,7 @@
   overflow: hidden;
   padding-block: var(--chapter-gap);
   border-top: .35rem solid var(--gold);
-  background: radial-gradient(ellipse at 70% 50%, var(--samba-blue), var(--midnight) 75%);
+  background: radial-gradient(ellipse at 70% 50%, var(--samba-green), var(--midnight) 75%);
   color: var(--cream);
 }
 .samba-rings {
@@ -410,27 +432,20 @@
 }
 .samba-stage { display: grid; align-items: center; gap: var(--chapter-gap); }
 .samba .chapter-label, .samba-act { color: var(--gold); }
-.samba .chapter-title { color: var(--cream); text-shadow: .045em .06em var(--samba-blue); }
+.samba .chapter-title { color: var(--cream); text-shadow: .045em .06em var(--samba-green); }
 .samba-act { font: 400 clamp(1.5rem, 2.7vw, 2.45rem)/1 var(--font-display); }
 .samba .time-stamp { background: var(--midnight); color: var(--gold-light); }
-.samba-portrait {
-  --arch: 48% 48% .6rem .6rem / 26% 26% .6rem .6rem;
-  position: relative;
+.samba-sleeve {
   justify-self: center;
-  width: min(83%, 18rem);
-  padding: 5% 1.5% 1.5%;
-  border: .22rem solid var(--gold);
-  border-radius: var(--arch);
-  background: white;
-  box-shadow: .4rem .4rem 0 var(--orange-burnt), 0 .8rem 2rem var(--ink);
-  transform: translateY(var(--portrait-y, 0px));
+  width: min(87%, 20rem);
+  transform: translateY(var(--sleeve-y, 0px)) rotate(-3deg);
 }
-.samba-portrait img {
+.samba-sleeve svg {
   display: block;
   width: 100%;
-  height: auto;
-  /* Only the empty top corners of the photograph follow the proscenium arch. */
-  border-radius: 43% 43% 0 0 / 14% 14% 0 0;
+  border: 1px solid #789b7d;
+  border-radius: .35rem;
+  box-shadow: .35rem .4rem 0 #b65a49, 0 .9rem 2rem var(--ink);
 }
 
 .rsvp-section {
@@ -527,7 +542,7 @@ textarea.field { resize: vertical; }
 @media (min-width: 46rem) {
   .feast { grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); }
   .samba-stage, .rsvp-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .samba-portrait { width: min(96%, 32rem, 48svh); padding: 1.25rem .65rem .65rem; }
+  .samba-sleeve { width: min(90%, 28rem, 62svh); }
 }
 @media (prefers-reduced-motion: no-preference) {
   [data-pinned] .samba {

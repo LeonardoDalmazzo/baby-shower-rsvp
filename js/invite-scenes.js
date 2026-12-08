@@ -50,7 +50,7 @@ function startSambaScene() {
     const rect = chapters.getBoundingClientRect();
     const progress = Math.min(1, Math.max(0, (height - rect.top) / (height * 1.32)));
     const amplitude = Math.min(38, window.innerWidth * .032);
-    scene.style.setProperty("--portrait-y", `${(0.5 - progress) * amplitude}px`);
+    scene.style.setProperty("--sleeve-y", `${(0.5 - progress) * amplitude}px`);
     scene.style.setProperty("--rings-y", `${(progress - 0.5) * amplitude * 2}px`);
   }
 
@@ -60,12 +60,12 @@ function startSambaScene() {
 
   function measure() {
     chapters.toggleAttribute("data-pinned", !reducedMotion.matches);
-    // A tall scene must scroll far enough to reveal the bottom of the portrait before pinning.
+    // A tall scene must scroll far enough to reveal the bottom of the artwork before pinning.
     scene.style.setProperty("--pin-top", `${Math.min(0, window.innerHeight - scene.offsetHeight)}px`);
     if (reducedMotion.matches) {
       cancelAnimationFrame(frame);
       frame = 0;
-      scene.style.removeProperty("--portrait-y");
+      scene.style.removeProperty("--sleeve-y");
       scene.style.removeProperty("--rings-y");
     }
     schedule();
