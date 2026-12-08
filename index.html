@@ -15,6 +15,21 @@
 </head>
 <body class="opening">
   <div class="iris-backdrop" aria-hidden="true"></div>
+  <header class="page-controls">
+    <p class="event-name">
+      <span class="event-name-badge" aria-hidden="true">
+        <img src="assets/images/emblema-corinthiano.svg" width="36" height="36" alt="">
+      </span>
+      <span class="event-name-label">Chá de bebê <strong>do Arthur</strong></span>
+    </p>
+    <button class="round-control sound-control" type="button" data-music-toggle aria-label="Ativar música" title="Ativar música" hidden>
+      <span class="icon icon--play" aria-hidden="true"></span>
+      <span class="icon icon--pause" aria-hidden="true"></span>
+      <span data-music-label>Ativar música</span>
+    </button>
+    <a class="page-switch" href="convite.html" data-invitation>Ver convite</a>
+    <p class="music-status" data-music-status role="status"></p>
+  </header>
   <main class="stage" data-stage aria-label="Abertura do convite">
     <div class="stage-art" aria-hidden="true">
       <div class="rings"></div>
@@ -99,18 +114,6 @@
            decoding="async" fetchpriority="low">
     </section>
 
-    <div class="stage-header">
-      <p class="event-name">
-        <span class="event-name-badge" aria-hidden="true">
-          <img src="assets/images/emblema-corinthiano.svg" width="36" height="36" alt="">
-        </span>
-        <span class="event-name-label">Chá de bebê <strong>do Arthur</strong></span>
-      </p>
-      <a class="skip-link" href="convite.html" data-invitation>
-        Pular abertura <span class="icon icon--right" aria-hidden="true"></span>
-      </a>
-    </div>
-
     <nav class="timeline" data-timeline aria-label="Cenas da abertura" hidden>
       <ol>
         <li><button type="button" data-jump="welcome" title="Boas-vindas"><span class="sr-only">Boas-vindas</span></button></li>
@@ -129,10 +132,6 @@
         Ver mais <span class="icon icon--right" aria-hidden="true"></span>
       </a>
     </div>
-    <button class="sound-control" type="button" data-music-toggle aria-label="Ativar música" hidden>
-      <span class="icon icon--play" aria-hidden="true"></span>
-      <span class="icon icon--pause" aria-hidden="true"></span>
-    </button>
     <audio loop preload="metadata" src="assets/audio/looney-tunes-theme.mp3" data-background-music data-start-on-entry></audio>
   </main>
 </body>

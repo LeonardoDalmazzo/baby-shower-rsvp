@@ -41,6 +41,20 @@
   grid-template-columns: minmax(0, 1fr);
 }
 
+@media (max-width: 47.99rem) {
+  .invitation-hero {
+    --header-space: calc(max(var(--frame-gap), env(safe-area-inset-top)) + var(--mobile-header-height) + var(--space-3));
+    min-height: calc(max(26rem, var(--lettering-size) + 4.25rem) + var(--header-space));
+    padding-top: calc(var(--space-4) + var(--header-space));
+  }
+  .invitation-hero .stage-art {
+    bottom: calc(-1 * var(--header-space));
+  }
+  .invitation-hero .hero-lettering {
+    top: calc(50% + var(--header-space) / 2);
+  }
+}
+
 .hero-art {
   z-index: var(--layer-scenes);
   width: min(108vw, calc(var(--iris-size) * 1.32));
@@ -144,43 +158,8 @@
   text-align: center;
 }
 
-.countdown-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-3);
-}
-
-.countdown:not([hidden]) + .countdown-actions {
+.countdown:not([hidden]) + .invite-button {
   margin-top: var(--space-4);
-}
-
-.music-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: var(--target-min);
-  padding: 0 var(--space-3);
-  border: 1px solid var(--event-control-line);
-  border-radius: var(--radius-pill);
-  background: var(--event-surface);
-  color: var(--event-accent);
-  font: inherit;
-  font-size: var(--text-small);
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.music-toggle:hover,
-.music-toggle:active {
-  background: var(--event-lilac);
-}
-
-.music-status:not(:empty) {
-  margin-top: var(--space-3);
-  color: var(--event-error);
-  font-size: var(--text-small);
 }
 
 .countdown-card .icon {
@@ -298,15 +277,13 @@
   padding-right: 1em;
   white-space: nowrap;
 }
-.ribbon[data-paused] .ribbon-track { animation-play-state: paused; }
 @keyframes ribbon-travel { to { transform: translateX(var(--ribbon-step)); } }
 
-.venue-stop, .venue-location, .motion-control {
+.venue-location {
   display: flex;
   align-items: center;
   gap: var(--space-3);
 }
-.venue-stop { flex-wrap: wrap; justify-content: space-between; }
 .venue-location > .icon {
   width: 1.4rem;
   height: 1.6rem;
@@ -314,21 +291,6 @@
 }
 .venue-location h2 { font: 400 1.3rem/1.15 var(--font-display); }
 .venue-location .event-link { font-size: .875rem; }
-
-.motion-control {
-  gap: var(--space-2);
-  min-height: var(--target-min);
-  padding-inline: var(--space-3);
-  border: 1px solid var(--event-control-line);
-  border-radius: var(--radius-pill);
-  background: var(--event-surface);
-  color: var(--event-accent);
-  font: 700 var(--text-small)/1 var(--font-body);
-  cursor: pointer;
-}
-.motion-control:hover { background: var(--event-lilac); }
-.motion-control .icon { --icon-source: url("../assets/icons/pause.svg"); }
-.motion-control[data-paused] .icon { --icon-source: url("../assets/icons/play.svg"); }
 
 .chapter-copy { display: grid; align-content: center; justify-items: start; gap: var(--space-4); }
 .chapter-copy > p { max-width: 48ch; }
@@ -366,7 +328,7 @@
   display: grid;
   align-items: center;
   gap: var(--chapter-gap);
-  margin-block: var(--chapter-space);
+  margin-block: var(--chapter-space) var(--chapter-gap);
 }
 .feast .chapter-title { color: var(--copper); }
 .feast-art { position: relative; isolation: isolate; margin: .45rem .3rem .7rem; }
@@ -389,6 +351,7 @@
 
 .drinks-band {
   --drinks-slope: clamp(1.5rem, 7vw, 8rem);
+  margin-block-end: var(--chapter-space);
   padding-block: calc(var(--drinks-slope) + var(--space-6));
   color: var(--midnight);
   background: linear-gradient(110deg, var(--gold-light), var(--orange-light));
@@ -527,15 +490,14 @@ textarea.field { resize: vertical; }
 @keyframes dialog-in { from { opacity: 0; transform: translateY(.6rem); } }
 @keyframes dialog-out { to { opacity: 0; transform: translateY(.4rem); } }
 
-.invitation-footer {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-3);
-  padding: var(--space-4);
-  background: var(--midnight);
+.back-to-top {
+  position: fixed;
+  right: max(var(--frame-gap), env(safe-area-inset-right));
+  bottom: max(var(--frame-gap), env(safe-area-inset-bottom));
+  z-index: var(--layer-controls);
 }
-.invitation-footer .event-link { color: var(--gold-light); }
+.back-to-top .icon { transform: rotate(180deg); }
+
 .rsvp-result { display: grid; place-items: center; min-height: 100vh; padding: var(--space-4); }
 .rsvp-result .event-card { display: grid; justify-items: start; gap: var(--space-3); width: min(100%, 32rem); }
 
