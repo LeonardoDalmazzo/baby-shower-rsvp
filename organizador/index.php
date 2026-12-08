@@ -14,39 +14,56 @@ function escaped(string $value): string
     return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
-session_name('arthur_organizador');
-session_start(['cookie_httponly' => true, 'cookie_samesite' => 'Strict',
-    'cookie_secure' => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off',
-    'use_strict_mode' => 1, 'cookie_path' => dirname($_SERVER['SCRIPT_NAME']) . '/']);
-header('Cache-Control: no-store');
-$_SESSION['token'] = $_SESSION['token'] ?? bin2hex(random_bytes(32));
+function organizerSigningKey(PDO $db): string
+{
+    $db->exec('CREATE TABLE IF NOT EXISTS chave_painel (id INTEGER PRIMARY KEY CHECK (id = 1), segredo TEXT NOT NULL)');
+    $select = 'SELECT segredo FROM chave_painel WHERE id = 1';
+    $key = $db->query($select)->fetchColumn();
+    if ($key === false) {
+        $insert = $db->prepare('INSERT OR IGNORE INTO chave_painel (id, segredo) VALUES (1, ?)');
+        $insert->execute([bin2hex(random_bytes(32))]);
+        $key = $db->query($select)->fetchColumn();
+    }
+    return $key;
+}
+
+function actionToken(string $key, string $action, int $id, int $expires): string
+{
+    return hash_hmac('sha256', implode("\n", [$_SERVER['REMOTE_USER'], $action, $id, $expires]), $key);
+}
+
 $archived = ($_GET['lista'] ?? '') === 'arquivadas';
-$notice = $_SESSION['aviso'] ?? '';
-unset($_SESSION['aviso']);
+$list = $archived ? 'arquivadas' : 'ativas';
+$notices = [
+    'atualizada' => 'A lista já está atualizada.',
+    'arquivada' => 'Confirmação arquivada.',
+    'restaurada' => 'Confirmação restaurada.',
+    'revisar' => 'A confirmação não foi alterada. O formulário foi atualizado. Tente novamente.',
+];
+$noticeCode = $_GET['aviso'] ?? '';
+$notice = is_string($noticeCode) ? ($notices[$noticeCode] ?? '') : '';
 
 try {
     $db = openGuestList();
     $db->exec('CREATE TABLE IF NOT EXISTS arquivo (confirmacao_id INTEGER PRIMARY KEY)');
+    $key = organizerSigningKey($db);
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-        $token = $_POST['token'] ?? null;
-        if (!is_string($token) || !hash_equals($_SESSION['token'], $token)) {
-            http_response_code(403);
-            exit('Atualize o painel antes de continuar.');
-        }
         $id = filter_var($_POST['id'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
         $action = $_POST['acao'] ?? '';
-        if (!$id || !in_array($action, ['arquivar', 'restaurar'], true)) {
-            http_response_code(400);
-            exit('Ação inválida.');
+        $expires = filter_var($_POST['validade'] ?? null, FILTER_VALIDATE_INT);
+        $token = $_POST['token'] ?? null;
+        if (!$id || !in_array($action, ['arquivar', 'restaurar'], true) || !$expires || $expires <= time()
+            || !is_string($token) || !hash_equals(actionToken($key, $action, $id, $expires), $token)) {
+            header('Location: ?lista=' . $list . '&aviso=revisar', true, 303);
+            exit;
         }
         $restore = $action === 'restaurar';
         $sql = $restore ? 'DELETE FROM arquivo WHERE confirmacao_id = ?'
             : 'INSERT OR IGNORE INTO arquivo SELECT id FROM confirmacoes WHERE id = ?';
         $change = $db->prepare($sql);
         $change->execute([$id]);
-        $_SESSION['aviso'] = $change->rowCount() === 0 ? 'A lista já está atualizada.'
-            : ($restore ? 'Confirmação restaurada.' : 'Confirmação arquivada.');
-        header('Location: ' . ($restore ? '?lista=arquivadas' : '?lista=ativas'), true, 303);
+        $result = $change->rowCount() === 0 ? 'atualizada' : ($restore ? 'restaurada' : 'arquivada');
+        header('Location: ?lista=' . $list . '&aviso=' . $result, true, 303);
         exit;
     }
 
@@ -57,6 +74,8 @@ try {
         WHERE a.confirmacao_id IS ' . ($archived ? 'NOT NULL' : 'NULL') . ' ORDER BY c.id DESC';
     $guests = $db->query($query)->fetchAll(PDO::FETCH_ASSOC);
     $db->commit();
+    $formAction = $archived ? 'restaurar' : 'arquivar';
+    $formExpires = time() + 12 * 60 * 60;
 } catch (Throwable $error) {
     http_response_code(503);
     exit('A lista está temporariamente indisponível. Tente novamente.');
@@ -96,10 +115,11 @@ try {
         <?php if ($guest['mensagem'] !== ''): ?><p class="message"><?= escaped($guest['mensagem']) ?></p><?php endif; ?>
         <footer>
           <small>Confirmado em<br><time datetime="<?= escaped($guest['confirmado_em']) ?>"><?= escaped((new DateTimeImmutable($guest['confirmado_em']))->format('d/m/Y · H:i')) ?></time></small>
-          <form method="post">
+          <form method="post" action="?lista=<?= $list ?>">
             <input type="hidden" name="id" value="<?= (int)$guest['id'] ?>">
-            <input type="hidden" name="token" value="<?= escaped($_SESSION['token']) ?>">
-            <button name="acao" value="<?= $archived ? 'restaurar' : 'arquivar' ?>"><?= $archived ? 'Desarquivar' : 'Arquivar' ?><span class="sr-only"> confirmação de <?= escaped($guest['nome']) ?></span></button>
+            <input type="hidden" name="validade" value="<?= $formExpires ?>">
+            <input type="hidden" name="token" value="<?= actionToken($key, $formAction, (int)$guest['id'], $formExpires) ?>">
+            <button name="acao" value="<?= $formAction ?>"><?= $archived ? 'Desarquivar' : 'Arquivar' ?><span class="sr-only"> confirmação de <?= escaped($guest['nome']) ?></span></button>
           </form>
         </footer>
       </article>
