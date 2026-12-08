@@ -47,7 +47,8 @@ function sync() {
   const action = playing ? "Pausar música" : "Ativar música";
   button.toggleAttribute("data-playing", playing);
   button.setAttribute("aria-label", action);
-  if (label) label.textContent = action;
+  button.title = action;
+  label.textContent = action;
 }
 
 async function play() {
