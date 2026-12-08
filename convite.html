@@ -86,7 +86,7 @@
           <span class="icon icon--venue" aria-hidden="true"></span>
           <div>
             <h2 id="venue-title">Salão de Festas Bicudo's</h2>
-            <a class="event-link" href="https://www.google.com/maps/search/?api=1&amp;query=Sal%C3%A3o%20de%20Festas%20Bicudo%27s%2C%20Rua%20Manoel%20Barbosa%2C%20235%2F239%2C%20Pirituba%2C%20S%C3%A3o%20Paulo%2C%20SP">Abrir no Google Maps <span class="icon icon--right" aria-hidden="true"></span></a>
+            <a class="event-link" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=Sal%C3%A3o%20de%20Festas%20Bicudo%27s%2C%20Rua%20Manoel%20Barbosa%2C%20235%2F239%2C%20Pirituba%2C%20S%C3%A3o%20Paulo%2C%20SP">Abrir no Google Maps<span class="sr-only"> (abre em nova guia)</span> <span class="icon icon--right" aria-hidden="true"></span></a>
           </div>
         </div>
         <button class="motion-control" type="button" data-ribbon-control hidden>
@@ -103,10 +103,17 @@
         <p class="time-stamp">Feijoada a partir das 13h.</p>
       </div>
       <div class="feast-art">
-        <img src="assets/images/feijoada%20looney%20tunes%20turma.webp" width="1440" height="804"
-             alt="Pernalonga e a turma reunidos ao redor de uma panela de feijoada, sob bandeirinhas coloridas." loading="lazy" decoding="async">
+        <img src="assets/images/baby-looney-tunes-feijoada.webp" width="1440" height="810"
+             alt="Vovó serve feijoada para a turma dos Baby Looney Tunes em uma mesa no quintal." loading="lazy" decoding="async">
       </div>
     </section>
+
+    <aside class="drinks-band" aria-labelledby="drinks-title">
+      <div class="content-width">
+        <p><strong id="drinks-title">Bebidas alcoólicas:</strong> se você tem 18 anos ou mais e pretende beber, traga sua própria bebida.</p>
+        <small>Se beber, não dirija. Peça um carro de aplicativo.</small>
+      </div>
+    </aside>
 
     <div class="final-chapters" data-chapters>
       <section class="samba" aria-labelledby="samba-title">
@@ -115,13 +122,31 @@
           <div class="chapter-copy">
             <p class="chapter-label">A festa continua</p>
             <h2 class="chapter-title" id="samba-title">Agora é hora do samba!</h2>
-            <p class="samba-act">Grupo Tudo Azul</p>
-            <p>Para deixar esse dia ainda mais especial, teremos muita música e samba ao vivo com o Grupo Tudo Azul.</p>
-            <p class="time-stamp"><span class="icon icon--music" aria-hidden="true"></span> Das 17h às 19h.</p>
+            <p class="samba-act">Movimento Samba Livre</p>
+            <a class="samba-instagram" href="https://www.instagram.com/movimentosambalivre/" target="_blank" rel="noopener noreferrer">
+              <span class="icon" aria-hidden="true"></span><span>@movimentosambalivre</span><span class="sr-only"> no Instagram (abre em nova guia)</span>
+            </a>
+            <p>Das mesas para a roda: venha celebrar a chegada do Arthur ao som de samba ao vivo!</p>
+            <p class="time-stamp"><span class="icon icon--music" aria-hidden="true"></span> Das 17h às 20h.</p>
           </div>
-          <div class="samba-portrait">
-            <img src="assets/images/parallax%20grupo%20de%20samba.webp" width="850" height="1138"
-                 alt="Integrantes do Grupo Tudo Azul com os personagens dos Looney Tunes e o logotipo do grupo." loading="lazy" decoding="async">
+          <div class="samba-sleeve" aria-hidden="true">
+            <svg viewBox="0 0 360 360" focusable="false">
+              <rect width="360" height="360" rx="5" fill="#14382f"/>
+              <g fill="none" stroke="#50866a" stroke-width="1.5">
+                <circle cx="107" cy="103" r="161"/><circle cx="107" cy="103" r="155"/>
+                <circle cx="107" cy="103" r="148"/><circle cx="107" cy="103" r="140"/>
+              </g>
+              <circle cx="107" cy="103" r="120" fill="#39664e"/>
+              <g fill="#ff8676" font-family="Arial, sans-serif" font-size="60" font-weight="900">
+                <text x="67" y="72">M</text><text x="133" y="128">S</text><text x="105" y="181">L</text>
+              </g>
+              <path d="M129 51h33 M30 107h92 M54 161h41" fill="none" stroke="#ff8676" stroke-width="9"/>
+              <g fill="#ffd166" font-family="Arial, sans-serif" font-size="31" font-weight="900">
+                <text x="121" y="216" textLength="153" lengthAdjust="spacingAndGlyphs">MOVIMEN</text>
+                <text x="284" y="252">TO</text><text x="186" y="288">SAMBA</text><text x="244" y="324">LIVRE</text>
+              </g>
+              <path d="M284 204h49 M121 240h153 M121 276h55 M304 276h29 M121 312h113" stroke="#ffd166" stroke-width="5"/>
+            </svg>
           </div>
         </div>
       </section>
